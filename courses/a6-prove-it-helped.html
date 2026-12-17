@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 6 of 6. Compare your assistant before and after on fixed questions, test it on new ones, and write an honest report with a 5-minute demo.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Prove it helped - learn context engineering with phoebe">
+<meta property="og:description" content="Session 6 of 6. Compare your assistant before and after on fixed questions, test it on new ones, and write an honest report with a 5-minute demo.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/courses/a6-prove-it-helped.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prove it helped - learn context engineering with phoebe">
+<meta name="twitter:description" content="Session 6 of 6. Compare your assistant before and after on fixed questions, test it on new ones, and write an honest report with a 5-minute demo.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 6 · Prove it helped - learn context engineering with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-context-engineering-with-phoebe</a> / Session 6 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Context Engineering · Session 6 of 6</div>
+    <h1>Prove <span class="accent">it helped</span></h1>
+    <p class="sub">The requests are small now, and the assistant seems better. Seems is not enough when a colleague asks what changed. Today you measure it with questions that were fixed in advance, you look for the place where it still fails, and you write down what you do not know.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Advanced-practical</span>
+      <span class="chip audience">Anyone who must show that a change was worth it</span>
+      <span class="chip audience">Sessions 1 to 5 help</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Same questions, new questions, real answers</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: your report and your demo</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">You have a context map, a budget, a search with a limit, short tool replies and a memory policy. This last session puts them to the test. The example is <strong>Skerrow Ferries, a constructed ferry company</strong>, on its storm day of 40 turns. One turn is one message from staff and one answer. A question is "ready" when the facts it needs are in the text that would be sent. The company is made up. The programs and their numbers are real, and you can run them.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> A one-page before-and-after report for your own assistant: the questions, the result, the cost, the failure that is left, and what you have not tested. With it you can give a demo of five minutes and answer the difficult question at the end.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers same questions, before and after</span>
+      <h2>Fix the questions before you change anything</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">It is easy to show three good answers from a new version. It is also easy to find three bad ones. A comparison is fair when the questions were chosen first, and when both versions get all of them.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The same twelve questions in two columns. Before, with everything sent, two are ready and ten are too big for the window. After, with the new design, all twelve are ready.">
+        <defs>
+          <filter id="a6aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6aB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a6aH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a6aL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a6aN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a6aR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a6aS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a6aSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M170 44 L710 44" fill="none"/>
+          <circle cx="256" cy="66" r="7" fill="#8AD4F7"/>
+          <circle cx="624" cy="66" r="7" fill="#8AD4F7"/>
+          <circle cx="256" cy="89" r="7" fill="#8AD4F7"/>
+          <circle cx="624" cy="89" r="7" fill="#8AD4F7"/>
+          <circle cx="256" cy="112" r="7" fill="#FEF2F2"/>
+          <circle cx="624" cy="112" r="7" fill="#8AD4F7"/>
+          <circle cx="256" cy="135" r="7" fill="#FEF2F2"/>
+          <circle cx="624" cy="135" r="7" fill="#8AD4F7"/>
+          <circle cx="256" cy="158" r="7" fill="#FEF2F2"/>
+          <circle cx="624" cy="158" r="7" fill="#8AD4F7"/>
+          <circle cx="256" cy="181" r="7" fill="#FEF2F2"/>
+          <circle cx="624" cy="181" r="7" fill="#8AD4F7"/>
+          <circle cx="256" cy="204" r="7" fill="#FEF2F2"/>
+          <circle cx="624" cy="204" r="7" fill="#8AD4F7"/>
+          <circle cx="256" cy="227" r="7" fill="#FEF2F2"/>
+          <circle cx="624" cy="227" r="7" fill="#8AD4F7"/>
+          <circle cx="256" cy="250" r="7" fill="#FEF2F2"/>
+          <circle cx="624" cy="250" r="7" fill="#8AD4F7"/>
+          <circle cx="256" cy="273" r="7" fill="#FEF2F2"/>
+          <circle cx="624" cy="273" r="7" fill="#8AD4F7"/>
+          <circle cx="256" cy="296" r="7" fill="#FEF2F2"/>
+          <circle cx="624" cy="296" r="7" fill="#8AD4F7"/>
+          <circle cx="256" cy="319" r="7" fill="#FEF2F2"/>
+          <circle cx="624" cy="319" r="7" fill="#8AD4F7"/>
+          <path d="M44 226 L104 226 L120 242 L120 318 L44 318 Z" fill="#F1F6FE"/><path d="M104 226 L104 242 L120 242"/><path d="M56 256 L108 256" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M52 208 L112 208 L128 224 L128 300 L52 300 Z" fill="#F1F6FE"/><path d="M112 208 L112 224 L128 224"/><path d="M64 238 L116 238" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M44 190 L104 190 L120 206 L120 282 L44 282 Z" fill="#F1F6FE"/><path d="M104 190 L104 206 L120 206"/><path d="M56 220 L108 220" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M52 172 L112 172 L128 188 L128 264 L52 264 Z" fill="#F1F6FE"/><path d="M112 172 L112 188 L128 188"/><path d="M64 202 L116 202" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M44 154 L104 154 L120 170 L120 246 L44 246 Z" fill="#F1F6FE"/><path d="M104 154 L104 170 L120 170"/><path d="M56 184 L108 184" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M52 136 L112 136 L128 152 L128 228 L52 228 Z" fill="#F1F6FE"/><path d="M112 136 L112 152 L128 152"/><path d="M64 166 L116 166" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M44 118 L104 118 L120 134 L120 210 L44 210 Z" fill="#F1F6FE"/><path d="M104 118 L104 134 L120 134"/><path d="M56 148 L108 148" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M52 100 L112 100 L128 116 L128 192 L52 192 Z" fill="#F1F6FE"/><path d="M112 100 L112 116 L128 116"/><path d="M64 130 L116 130" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M748 226 L808 226 L824 242 L824 318 L748 318 Z" fill="#8AD4F7"/><path d="M808 226 L808 242 L824 242"/><path d="M760 256 L812 256" stroke="#4A5874" stroke-width="1.4"/><path d="M760 269 L798 269" stroke="#4A5874" stroke-width="1.4"/><path d="M760 282 L812 282" stroke="#4A5874" stroke-width="1.4"/><path d="M760 295 L798 295" stroke="#4A5874" stroke-width="1.4"/>
+        </g>
+        <text class="a6aH" x="266" y="30" text-anchor="end">BEFORE: 2 of 12</text>
+        <text class="a6aB" x="614" y="30">AFTER: 12 of 12</text>
+        <text class="a6aN" x="440" y="30" text-anchor="middle">the same questions</text>
+        <text class="a6aS" x="238" y="70" text-anchor="end">ready</text>
+        <text class="a6aL" x="440" y="70" text-anchor="middle">Who pays for a hotel?</text>
+        <text class="a6aS" x="642" y="70">ready</text>
+        <text class="a6aS" x="238" y="93" text-anchor="end">ready</text>
+        <text class="a6aL" x="440" y="93" text-anchor="middle">Which ship takes a camper of 305 cm?</text>
+        <text class="a6aS" x="642" y="93">ready</text>
+        <text class="a6aR" x="238" y="116" text-anchor="end">too big</text>
+        <text class="a6aL" x="440" y="116" text-anchor="middle">What did booking 2207 need?</text>
+        <text class="a6aS" x="642" y="116">ready</text>
+        <text class="a6aR" x="238" y="139" text-anchor="end">too big</text>
+        <text class="a6aL" x="440" y="139" text-anchor="middle">Can a dog stay in the car?</text>
+        <text class="a6aS" x="642" y="139">ready</text>
+        <text class="a6aR" x="238" y="162" text-anchor="end">too big</text>
+        <text class="a6aL" x="440" y="162" text-anchor="middle">Until when are changes free?</text>
+        <text class="a6aS" x="642" y="162">ready</text>
+        <text class="a6aR" x="238" y="185" text-anchor="end">too big</text>
+        <text class="a6aL" x="440" y="185" text-anchor="middle">Is SK114 still running?</text>
+        <text class="a6aS" x="642" y="185">ready</text>
+        <text class="a6aR" x="238" y="208" text-anchor="end">too big</text>
+        <text class="a6aL" x="440" y="208" text-anchor="middle">How much did we agree to pay?</text>
+        <text class="a6aS" x="642" y="208">ready</text>
+        <text class="a6aR" x="238" y="231" text-anchor="end">too big</text>
+        <text class="a6aL" x="440" y="231" text-anchor="middle">Where can insulin stay cold?</text>
+        <text class="a6aS" x="642" y="231">ready</text>
+        <text class="a6aR" x="238" y="254" text-anchor="end">too big</text>
+        <text class="a6aL" x="440" y="254" text-anchor="middle">How long is the camper?</text>
+        <text class="a6aS" x="642" y="254">ready</text>
+        <text class="a6aR" x="238" y="277" text-anchor="end">too big</text>
+        <text class="a6aL" x="440" y="277" text-anchor="middle">Food and seats for a school group?</text>
+        <text class="a6aS" x="642" y="277">ready</text>
+        <text class="a6aR" x="238" y="300" text-anchor="end">too big</text>
+        <text class="a6aL" x="440" y="300" text-anchor="middle">Can I promise this refund?</text>
+        <text class="a6aS" x="642" y="300">ready</text>
+        <text class="a6aR" x="238" y="323" text-anchor="end">too big</text>
+        <text class="a6aL" x="440" y="323" text-anchor="middle">Which cases are open?</text>
+        <text class="a6aS" x="642" y="323">ready</text>
+        <text class="a6aL" x="86" y="340" text-anchor="middle">everything</text>
+        <text class="a6aR" x="86" y="358" text-anchor="middle">does not fit</text>
+        <text class="a6aB" x="786" y="340" text-anchor="middle">what is needed</text>
+        <text class="a6aS" x="786" y="358" text-anchor="middle">fits every time</text>
+        <text class="a6aN" x="440" y="384" text-anchor="middle">Ready means that the facts are in the text. It does not say how good the answer is.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - twelve questions, asked twice: 2 ready before, 12 ready after</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>A question and its fact, written first<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>For each question, write the fact that must be in view. Do it before you change the design. If you write it later, you will write what your new version happens to have.</p><table class="clean">
+          <thead><tr><th>Staff ask</th><th>Must be in view</th><th>Comes from</th></tr></thead>
+          <tbody>
+            <tr><td>How long is the camper?</td><td>742 cm</td><td>A tool reply, 19 turns ago</td></tr>
+            <tr><td>Until when are changes free?</td><td>18:00, and not 12:00</td><td>The chat, changed at turn 21</td></tr>
+            <tr><td>Food and seats for a school group?</td><td>The voucher of 8 pounds, and that groups stay together</td><td>Two parts of the handbook</td></tr>
+          </tbody>
+        </table><p>Choose questions of different kinds. Some need a document, some a tool, and some a fact from the morning. Twelve easy questions would show nothing.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Change one thing at a time<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>If you change four things and the result is better, you do not know which one did it. One of the four may even do harm. We ran the storm day after each step:</p><table class="clean">
+          <thead><tr><th>Step</th><th>Ready</th><th>Tokens sent in the day</th></tr></thead>
+          <tbody>
+            <tr><td>Everything is sent</td><td>2 of 12</td><td>28 of 40 requests fail</td></tr>
+            <tr><td>Only the newest tool reply</td><td>10 of 12</td><td>221,157</td></tr>
+            <tr><td>And 11 fields in it, not 17</td><td>10 of 12</td><td>184,979</td></tr>
+            <tr><td>And notes, with recent chat</td><td>12 of 12</td><td>156,423</td></tr>
+            <tr><td>And the best 3 handbook parts, with a word list</td><td>12 of 12</td><td>86,029</td></tr>
+          </tbody>
+        </table><p>One step brought most of the gain. Two steps only made it cheaper. All three facts belong in the report.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>A cost that looks too good<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The input for the day costs about 16 cents before and 17 cents after. So did nothing improve? Look at what was sent. Before, 28 of the 40 requests were refused, and a refused request is not in the sum. Only 12 requests arrived.</p><p>Compare the size of one request instead. It was 6,584 tokens before, and it is 2,150 now. When one version fails often, always divide by the number of requests that worked.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The demo with three good answers.</strong> At constructed Skerrow Ferries, the person who runs the assistant showed the first new version to the duty manager. They asked three questions, and all three went well. The duty manager then asked one of their own, about the lift for booking 2207, and it failed. The three questions had been chosen that morning, after the version was finished. Since that day, the list of twelve is written before any change, and the duty manager adds two.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers questions that nobody planned for</span>
+      <h2>Twelve of twelve is not the end</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">We repaired the design until these twelve questions worked. So twelve of twelve shows that the repair is done. It does not show what happens with the next question. For that you need new ones, written before you look at any result.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: a caller left a phone on the ship. The search brings three handbook parts, about complaints, medical items and payment. The right part, Lost property, uses the word found and stays behind. Right: a balance with 14 cents a day on one side and one missed fact on the other.">
+        <defs>
+          <filter id="a6bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6bB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a6bH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a6bI { font: 400 11px Inter, sans-serif; fill: #16213A; }
+          .a6bL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a6bN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a6bR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a6bS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a6bSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(44 72) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFDCF6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFDCF6"/></g>
+          <path d="M122 54 L292 54 Q302 54 302 64 L302 90 Q302 100 292 100 L150 100 L132 114 L134 100 L122 100 Q112 100 112 90 L112 64 Q112 54 122 54 Z" fill="#FFFFFF"/>
+          <path d="M206 122 L206 156" marker-end="url(#a6bAr)"/>
+          <path d="M60 166 L104 166 L120 182 L120 240 L60 240 Z" fill="#F1F6FE"/><path d="M104 166 L104 182 L120 182"/><path d="M72 196 L108 196" stroke="#4A5874" stroke-width="1.4"/><path d="M72 209 L94 209" stroke="#4A5874" stroke-width="1.4"/><path d="M72 222 L108 222" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M170 166 L214 166 L230 182 L230 240 L170 240 Z" fill="#F1F6FE"/><path d="M214 166 L214 182 L230 182"/><path d="M182 196 L218 196" stroke="#4A5874" stroke-width="1.4"/><path d="M182 209 L204 209" stroke="#4A5874" stroke-width="1.4"/><path d="M182 222 L218 222" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M280 166 L324 166 L340 182 L340 240 L280 240 Z" fill="#F1F6FE"/><path d="M324 166 L324 182 L340 182"/><path d="M292 196 L328 196" stroke="#4A5874" stroke-width="1.4"/><path d="M292 209 L314 209" stroke="#4A5874" stroke-width="1.4"/><path d="M292 222 L328 222" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M60 278 L104 278 L120 294 L120 352 L60 352 Z" fill="#8AD4F7"/><path d="M104 278 L104 294 L120 294"/><path d="M72 308 L108 308" stroke="#4A5874" stroke-width="1.4"/><path d="M72 321 L94 321" stroke="#4A5874" stroke-width="1.4"/><path d="M72 334 L108 334" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M446 24 L446 352" fill="none" stroke-dasharray="6 5"/>
+          <path d="M664 92 L664 262" fill="none"/>
+          <path d="M624 264 L704 264" fill="none" stroke-width="3"/>
+          <path d="M544 100 L784 100" fill="none"/>
+          <circle cx="664" cy="92" r="6" fill="#1E3A8A"/>
+          <path d="M544 100 L506 178 M544 100 L582 178 M498 178 Q544 208 590 178 Z" fill="#F1F6FE"/>
+          <path d="M784 100 L746 178 M784 100 L822 178 M738 178 Q784 208 830 178 Z" fill="#EAF7FE"/>
+          <circle cx="530" cy="168" r="9" fill="#CFDCF6"/>
+          <circle cx="552" cy="168" r="9" fill="#CFDCF6"/>
+          <circle cx="541" cy="151" r="9" fill="#CFDCF6"/>
+          <path d="M771 146 L781 146 L797 162 L797 177 L771 177 Z" fill="#8AD4F7"/><path d="M781 146 L781 162 L797 162"/>
+        </g>
+        <text class="a6bH" x="30" y="28">5 OF 6 NEW QUESTIONS. THIS ONE FAILED</text>
+        <text class="a6bI" x="124" y="81.0">They left a phone on the ship.</text>
+        <text class="a6bS" x="220" y="144">the search brings</text>
+        <text class="a6bL" x="90" y="258" text-anchor="middle">Complaints</text>
+        <text class="a6bL" x="200" y="258" text-anchor="middle">Medical items</text>
+        <text class="a6bL" x="310" y="258" text-anchor="middle">Payment</text>
+        <text class="a6bB" x="136" y="304">Lost property</text>
+        <text class="a6bL" x="136" y="322">It says "found", and never "left".</text>
+        <text class="a6bR" x="136" y="340">Not sent. No error appears.</text>
+        <text class="a6bH" x="476" y="28">SEND THE WHOLE HANDBOOK INSTEAD?</text>
+        <text class="a6bL" x="544" y="226" text-anchor="middle">14 cents more a day</text>
+        <text class="a6bS" x="544" y="244" text-anchor="middle">$0.31, not $0.17</text>
+        <text class="a6bB" x="784" y="226" text-anchor="middle">one missed fact</text>
+        <text class="a6bS" x="784" y="244" text-anchor="middle">what does it cost?</text>
+        <text class="a6bL" x="476" y="304">With the whole handbook: 12 of 12, and 6 of 6.</text>
+        <text class="a6bN" x="476" y="324">The balance is level on purpose. The weights are yours.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one word decides what the search finds, and you decide what a missed fact costs</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>"Left" is not "found"<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>We wrote six new questions for the end of the day, before we saw any result. The design has the facts for five of them. The sixth is this one: "Somebody calls about a phone that they left on the ship. What do I ask?"</p><p>The handbook has the answer in the part Lost property: let the caller describe the phone first. But that part says "found", and the caller says "left". Our search looks for the same words. Our word list knows that "lost" means "found". Nobody had thought of "left".</p><p>We can add the word now, and the sixth question will work. From then on it is an old question. To know how the design does with new ones, we have to write new ones again.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>How to decide with a small difference<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>With the whole handbook, all twelve and all six are ready. The day costs $0.31 instead of $0.17. That is 14 cents more, or about 51 dollars in a year of such days.</p><p>So ask what a missed fact costs. At a ticket desk, it may be ten minutes and an angry caller. With medicine that must stay cold, it may be much more. For a handbook this small, sending all of it can be the better choice, even though our search looks more clever.</p><p>The answer changes with size. If the handbook grows to 200 parts, it no longer fits in our window of 10,000 tokens. And more text has a risk of its own, because studies found less reliable results with long input. Test both with real answers, as in part 3.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Six questions are a small test<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Five of six sounds like 83%. But with one more lucky word it would be 100%, and with one less it would be 67%. Six questions can show you a kind of failure. They cannot give you a rate.</p><p>So write "5 of 6" in your report, and not the percentage. Then say which one failed, and why. The reader learns more from the word "left" than from the number.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The words of the night desk.</strong> At constructed Skerrow Ferries, the duty manager asked a person at the night desk for new test questions. This person had never seen the design. They wrote "tablets" where the handbook says "medicine", and "toddler" where it says "babies". The people who run the assistant had used the handbook's words for weeks and no longer noticed them. Now the night desk writes three new questions every month, and nobody corrects the wording.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers from in view to answered</span>
+      <h2>The fact was there. Was the answer right?</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Our check looks for words in the text. If the fact is missing, the assistant can only guess or say that it does not know. If the fact is there, the answer can still be wrong. So the last test needs a model and a person.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two saved requests, one from each design, go into an assistant. The answers come back mixed, without the name of the design. One person reads them and puts each into one of three trays: right, wrong, or said that it did not know. A bracket shows that our program checks only the requests.">
+        <defs>
+          <filter id="a6cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6cA { font: 700 11px Inter, sans-serif; fill: #172554; }
+          .a6cB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a6cH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a6cI { font: 400 11px Inter, sans-serif; fill: #16213A; }
+          .a6cL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a6cS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a6cSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 60 L88 60 L104 76 L104 140 L40 140 Z" fill="#CFDCF6"/><path d="M88 60 L88 76 L104 76"/><path d="M52 90 L92 90" stroke="#4A5874" stroke-width="1.4"/><path d="M52 103 L78 103" stroke="#4A5874" stroke-width="1.4"/><path d="M52 116 L92 116" stroke="#4A5874" stroke-width="1.4"/><path d="M52 129 L78 129" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M40 186 L88 186 L104 202 L104 266 L40 266 Z" fill="#CFDCF6"/><path d="M88 186 L88 202 L104 202"/><path d="M52 216 L92 216" stroke="#4A5874" stroke-width="1.4"/><path d="M52 229 L78 229" stroke="#4A5874" stroke-width="1.4"/><path d="M52 242 L92 242" stroke="#4A5874" stroke-width="1.4"/><path d="M52 255 L78 255" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M114 100 C150 110 164 130 184 146" fill="none" marker-end="url(#a6cAr)"/>
+          <path d="M114 226 C150 216 164 196 184 180" fill="none" marker-end="url(#a6cAr)"/>
+          <rect x="198" y="112" width="124" height="96" rx="8" fill="#F1F6FE"/><path d="M198 130 L322 130"/><circle cx="209" cy="121" r="2"/><circle cx="218" cy="121" r="2"/>
+          <path d="M332 162 L372 162" marker-end="url(#a6cAr)"/>
+          <path d="M396 66 L450 66 Q460 66 460 76 L460 96 Q460 106 450 106 L424 106 L406 120 L408 106 L396 106 Q386 106 386 96 L386 76 Q386 66 396 66 Z" fill="#FFFFFF"/>
+          <path d="M420 132 L474 132 Q484 132 484 142 L484 162 Q484 172 474 172 L448 172 L430 186 L432 172 L420 172 Q410 172 410 162 L410 142 Q410 132 420 132 Z" fill="#FFFFFF"/>
+          <path d="M396 198 L450 198 Q460 198 460 208 L460 228 Q460 238 450 238 L424 238 L406 252 L408 238 L396 238 Q386 238 386 228 L386 208 Q386 198 396 198 Z" fill="#FFFFFF"/>
+          <path d="M496 162 L534 162" marker-end="url(#a6cAr)"/>
+          <g transform="translate(552 124) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#8AD4F7"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#8AD4F7"/></g>
+          <path d="M606 146 C640 130 650 106 676 92" fill="none" marker-end="url(#a6cAr)"/>
+          <path d="M606 162 L676 162" marker-end="url(#a6cAr)"/>
+          <path d="M606 178 C640 194 650 218 676 232" fill="none" marker-end="url(#a6cAr)"/>
+          <path d="M690 64 L700 108 L830 108 L840 64" fill="#EAF7FE"/><path d="M708 96 L822 96 M710 88 L820 88" stroke-width="1.4"/>
+          <path d="M690 140 L700 184 L830 184 L840 140" fill="#FFFFFF"/><path d="M708 172 L822 172 M710 164 L820 164" stroke-width="1.4"/>
+          <path d="M690 216 L700 260 L830 260 L840 216" fill="#FFFFFF"/><path d="M708 248 L822 248 M710 240 L820 240" stroke-width="1.4"/>
+          <path d="M40 304 L40 314 L176 314 L176 304" fill="none"/>
+          <path d="M198 304 L198 314 L850 314 L850 304" fill="none"/>
+        </g>
+        <text class="a6cH" x="30" y="28">A TEST WITH REAL ANSWERS</text>
+        <text class="a6cL" x="72" y="160" text-anchor="middle">design A</text>
+        <text class="a6cL" x="72" y="286" text-anchor="middle">design B</text>
+        <text class="a6cL" x="260" y="164" text-anchor="middle">an assistant</text>
+        <text class="a6cS" x="260" y="182" text-anchor="middle">that you may use</text>
+        <text class="a6cI" x="398" y="90.0">...</text>
+        <text class="a6cI" x="422" y="156.0">...</text>
+        <text class="a6cI" x="398" y="222.0">...</text>
+        <text class="a6cL" x="432" y="272" text-anchor="middle">mixed, without A or B</text>
+        <text class="a6cB" x="574" y="210" text-anchor="middle">one person</text>
+        <text class="a6cS" x="574" y="228" text-anchor="middle">does not know</text>
+        <text class="a6cS" x="574" y="243" text-anchor="middle">which design</text>
+        <text class="a6cL" x="765" y="126" text-anchor="middle">right</text>
+        <text class="a6cL" x="765" y="202" text-anchor="middle">wrong</text>
+        <text class="a6cL" x="765" y="278" text-anchor="middle">said: I do not know</text>
+        <text class="a6cA" x="40" y="336">Our program checks this.</text>
+        <text class="a6cS" x="40" y="354">Is the fact in the text?</text>
+        <text class="a6cB" x="524" y="336" text-anchor="middle">Only this shows if the answer is right.</text>
+        <text class="a6cS" x="524" y="354" text-anchor="middle">It takes a model, some time and a careful reader.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - our program checks the requests, and a person must judge the answers</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>A small test of real answers<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <ol><li>Take six questions. Save the whole request for each one, once from each design. The starter does it with <code>python map_request.py --turn 33 --save</code>. Add the options of your design. Rename the file before you save the next design, because it has the same name.</li><li>Paste each request into a new chat of an assistant that you are allowed to use. Take out personal data first.</li><li>Ask each one three times, in a new chat each time. The same request can give different answers.</li><li>Mix the answers, and remove the name of the design. One person marks each: right, wrong, or said that it did not know.</li></ol><p>Keep the third mark separate. "I do not know" costs a minute. A wrong answer that sounds sure can cost a passenger their trip.</p><p>When you need more than a small test, <a href="https://phoebefu6.github.io/learn-ai-evals-with-phoebe/">Learn Evals</a> shows how to build one that runs after every change.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Keep watching after the change<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The handbook will change. Staff will use new words. A tool will send a new field. Your test was true for one day.</p><p>Three habits are enough for a small team. Run the same questions after every change and once a month. Take five real questions each week, and check if their facts were in view. Write the cost of one request next to the result, so that you see when it starts to grow.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The next thing to test: helpers<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Some assistants give part of the work to a helper, which is a second assistant with its own empty window. Anthropic writes that "specialized sub-agents can handle focused tasks with clean context windows". Cognition, a company that sells an agent, warned against it in June 2025: "Share context, and share full agent traces, not just individual messages." A trace is the full record of what was done.</p><p>Both companies sell products in this area. Both have a point: a clean window is easy to read, and a helper does not know what it was not told. You have a list of questions now, so you can test it.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Nearly perfect, for one fact.</strong> Google's documentation for Gemini says of long texts: "You can get ~99% on a single query". It also says that with several facts to find, the model "does not perform with the same accuracy". Google sells the model, and it still names this limit. Use it when you choose your questions. "Food and seats for a school group?" needs two facts from two parts of the handbook. One question of that kind tells you more than three with a single fact.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Your report and a 5-minute demo</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">First read a finished report from the storm day. Then write your own questions, fill in your own report, and present it to one person. If your own change is not built yet, the report is your plan: fill in "before", and leave "after" open.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: read the printed comparison on a screen, write twelve questions on a page, fill in a one-page report, and one person presents it to another who keeps the score.">
+        <defs>
+          <filter id="a6dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="14" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a6dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a6dB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a6dI { font: 400 11px Inter, sans-serif; fill: #16213A; }
+          .a6dL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a6dN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a6dS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a6dSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="34" y="40" width="128" height="92" rx="8" fill="#F1F6FE"/><path d="M34 58 L162 58"/><circle cx="45" cy="49" r="2"/><circle cx="54" cy="49" r="2"/>
+          <rect x="52" y="108" width="18" height="14" rx="6" fill="#CFDCF6"/>
+          <rect x="76" y="108" width="18" height="14" rx="6" fill="#CFDCF6"/>
+          <rect x="108" y="70" width="18" height="52" rx="6" fill="#CFDCF6"/>
+          <rect x="132" y="70" width="18" height="52" rx="6" fill="#CFDCF6"/>
+          <path d="M176 86 L226 86" marker-end="url(#a6dAr)"/>
+          <path d="M248 38 L310 38 L326 54 L326 134 L248 134 Z" fill="#CFDCF6"/><path d="M310 38 L310 54 L326 54"/><path d="M260 68 L314 68" stroke="#4A5874" stroke-width="1.4"/><path d="M260 81 L300 81" stroke="#4A5874" stroke-width="1.4"/><path d="M260 94 L314 94" stroke="#4A5874" stroke-width="1.4"/><path d="M260 107 L300 107" stroke="#4A5874" stroke-width="1.4"/><path d="M260 120 L314 120" stroke="#4A5874" stroke-width="1.4"/>
+          <circle cx="344" cy="60" r="6" fill="#FFFFFF"/>
+          <circle cx="344" cy="84" r="6" fill="#FFFFFF"/>
+          <circle cx="344" cy="108" r="6" fill="#FFFFFF"/>
+          <path d="M368 86 L418 86" marker-end="url(#a6dAr)"/>
+          <path d="M440 38 L502 38 L518 54 L518 134 L440 134 Z" fill="#8AD4F7"/><path d="M502 38 L502 54 L518 54"/><path d="M452 68 L506 68" stroke="#4A5874" stroke-width="1.4"/><path d="M452 81 L492 81" stroke="#4A5874" stroke-width="1.4"/><path d="M452 94 L506 94" stroke="#4A5874" stroke-width="1.4"/><path d="M452 107 L492 107" stroke="#4A5874" stroke-width="1.4"/><path d="M452 120 L506 120" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M534 86 L584 86" marker-end="url(#a6dAr)"/>
+          <g transform="translate(606 66) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#EAF7FE"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#EAF7FE"/></g>
+          <path d="M670 34 L734 34 Q744 34 744 44 L744 62 Q744 72 734 72 L698 72 L680 86 L682 72 L670 72 Q660 72 660 62 L660 44 Q660 34 670 34 Z" fill="#FFFFFF"/>
+          <g transform="translate(768 66) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#F1F6FE"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#F1F6FE"/></g>
+        </g>
+        <text class="a6dL" x="98" y="164" text-anchor="middle">Read a comparison</text>
+        <text class="a6dS" x="98" y="182" text-anchor="middle">4 min</text>
+        <text class="a6dL" x="294" y="164" text-anchor="middle">Twelve questions</text>
+        <text class="a6dS" x="294" y="182" text-anchor="middle">7 min</text>
+        <text class="a6dB" x="479" y="164" text-anchor="middle">One-page report</text>
+        <text class="a6dS" x="479" y="182" text-anchor="middle">5 min</text>
+        <text class="a6dI" x="672" y="57.0">5 of 6</text>
+        <text class="a6dL" x="712" y="164" text-anchor="middle">Demo in pairs</text>
+        <text class="a6dS" x="712" y="182" text-anchor="middle">6 min</text>
+        <text class="a6dN" x="30" y="226">One person presents today. Change places after the session, or tomorrow.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - read a report, write the questions, fill in your own, present it</figcaption>
+    </figure>
+
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Read a comparison.</strong> Four minutes. With the starter, run <code>python report.py --handbook list3 --fields needed --replies newest --chat notes</code>. Run it again with <code>--handbook all</code>. No code? Read the results below. Then decide: which of the two would you give to the desk, and what is your reason?</p>
+        <div class="prompt-box good"><span class="label">★ What the program prints, for both designs</span>                          best 3 parts      whole handbook
+Same questions, before    2 of 12           2 of 12
+Same questions, after     12 of 12          12 of 12
+New questions, after      5 of 6            6 of 6
+Requests too big, after   0                 0
+Tokens for each request   2,150             3,910
+Input cost of the day     $0.17             $0.31
+
+Not ready: "A phone left behind" (best 3 parts)
+
+The lines are copied from two runs and put side by side.</div>
+      </div>
+      <div class="step">
+        <p><strong>Write your twelve questions.</strong> Seven minutes. Use your homework from session 5, if you have it. Write the question in the words of the person who asked it. Then write the fact that must be in view, and where it comes from. At least four need an old fact. At the end, ask a partner for two more questions. Those are your first new ones.</p>
+        <div class="prompt-box good"><span class="label">★ Three of Skerrow's lines</span>Nr  Staff ask                     Must be in view    From
+1   What did booking 2207 need?   needs the lift     turn 2
+2   Is SK114 still running?       cancelled, and     newest
+                                  no older list      list
+3   Can I promise this refund?    never above 150    rules,
+                                  pounds; they ask   turn 37
+                                  for 210
+
+New, from a partner: "Somebody left a phone on the ship." </div>
+      </div>
+      <div class="step">
+        <p><strong>Fill in the report.</strong> Five minutes. One page. Put the failure and the limits on the same page as the good number. If a line is empty, write "not tested".</p>
+        <div class="prompt-box good"><span class="label">★ Skerrow's report</span>Changed:        newest tool reply only, 11 fields, notes,
+                best 3 handbook parts with a word list
+Same 12:        2 ready before, 12 after
+New 6:          5 ready after. Missed: a phone that was
+                "left". The handbook says "found"
+One request:    6,584 tokens before, 2,150 after
+Cost of a day:  $0.17 input only, no caching
+Not tested:     the answers of a real model. We checked only
+                that the facts were in the text
+Limits:         one day, 18 questions, estimated tokens
+We suggest:     send the whole handbook, $0.31 a day, until
+                it grows. Then search again
+Next check:     first Monday of the month, the same twelve
+                and three new ones</div>
+      </div>
+      <div class="step">
+        <p><strong>Give the demo.</strong> Six minutes: five to present, one for the score. One minute each: the problem with one real example, what you changed, the same questions, the new questions with the one that failed, and what you ask for. The partner fills in the sheet. Then they ask, "How do you know that the answers are right?"</p>
+        <div class="prompt-box good"><span class="label">★ A score sheet, filled in. Constructed example</span>0 = not said   1 = partly   2 = clear
+
+One real example of the problem          2
+Questions were fixed before the change   2
+The failure was shown, with its reason   1
+What was not tested was said aloud       0
+One clear request at the end             2
+                                  Total  7 of 10
+
+Best next step: say first that no model answer was tested</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A report that hides the interesting part</span>Accuracy improved from 17% to 100%.
+
+Accuracy of what? No answer was checked.
+Which questions, and who chose them, and when?
+What still fails?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>After the demo</h2>
+      <span class="tag exercise">60 min</span>
+    </div>
+    <ol>
+      <li><strong>Week 1.</strong> Run your twelve questions on the assistant as it is today. Write the "before" column, and change nothing yet.</li>
+      <li><strong>Week 2.</strong> Make one change, the one that removes the most text. Run the twelve again. Keep the change only if no question got worse.</li>
+      <li><strong>Week 3.</strong> Ask two people who do not know your design for six new questions. Test real answers for six of your questions, three times each, with one person who marks them.</li>
+      <li><strong>Week 4.</strong> Finish the report and give the demo to the person who decides. Put the date of the next check in your calendar before you leave the room.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 6 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">1 · After many repairs, your assistant has the facts for all 20 of your test questions. A colleague wants to announce "100%". What is the best reply?</p>
+      <button class="qopt" type="button">A · Announce it, because 20 questions are more than most teams use</button>
+      <button class="qopt" type="button">B · Wait until the same 20 questions have passed three times</button>
+      <button class="qopt" type="button">C · Say 95%, so that there is some room for mistakes</button>
+      <button class="qopt" type="button">D · Test new questions first, because we repaired it for these 20</button>
+      <p class="qwhy">The 20 questions guided the repairs, so they can no longer surprise you. Running them again shows only that nothing broke. New questions, from somebody who does not know the design, show what is left. A number that you made up is worse than both.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">2 · Design A finds the facts for 17 of 18 questions. Design B finds all 18 and costs 14 cents a day more. What decides?</p>
+      <button class="qopt" type="button">A · The price, because A is nearly as good and costs less</button>
+      <button class="qopt" type="button">B · What one missed fact would cost the people who use it</button>
+      <button class="qopt" type="button">C · The size of the window, because B sends more text</button>
+      <button class="qopt" type="button">D · The number of parts in the design, because simple is better</button>
+      <p class="qwhy">The difference in price is known. The cost of a missed fact is the other half, and only the people who do the work can tell you. For lost property it may be small. For medicine it may be large. Also check with real answers that the longer text does no harm.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · The check says that the fact was in view, but staff report a wrong answer. What does this tell you?</p>
+      <button class="qopt" type="button">A · The fact arrived, so look at how the model used it</button>
+      <button class="qopt" type="button">B · The check is broken and must be written again</button>
+      <button class="qopt" type="button">C · The fact was missing, and the check did not notice</button>
+      <button class="qopt" type="button">D · The model is too small and must be replaced</button>
+      <p class="qwhy">In view and answered are two different things. The check did its job: it tells you where not to look. Read the whole request. Perhaps an old version or a similar text was next to the fact. Then test the answer several times before you change the model.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Before and after, step by step</span><span class="note">Measured by us with the starter, December 2026. The day is constructed</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Six new questions</span><span class="note">Written by us before we looked at the results, and run with report.py</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The costs</span><span class="note">Input only, no caching, $2.00 for a million tokens. Claude Sonnet 5.5, pricing page, 17 December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">One fact, and several facts</span><span class="note">Google, Gemini documentation on long context, read December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Helpers with a clean window, for and against</span><span class="note">Anthropic, 29 September 2025, and Cognition, 12 June 2025. Two companies with products in this area</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Long input can be less reliable</span><span class="note">Hong, Troynikov and Huber, Chroma, July 2025. Chroma sells a search database, so it has an interest</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Full evaluation of answers</span><span class="note">Only a small test here. Learn Evals has the rest</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Skerrow Ferries, its report and the score sheet</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 6 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Questions first</b><span>Write each question and its fact before the change.</span></div>
+      <div class="cheat-item"><b>One change at a time</b><span>Then you know what helped, and what only saved money.</span></div>
+      <div class="cheat-item"><b>New questions</b><span>The old ones guided the repair. Ask somebody else.</span></div>
+      <div class="cheat-item"><b>Price of a miss</b><span>Compare it with the price of sending more.</span></div>
+      <div class="cheat-item"><b>In view is not answered</b><span>A person marks right, wrong, or did not know.</span></div>
+      <div class="cheat-item"><b>Say what is not tested</b><span>On the same page as the good number.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Where next</span>
+    <p>You have mapped, budgeted, trimmed and tested what your assistant sees. If it should do more steps by itself, go to <a href="https://phoebefu6.github.io/learn-ai-agents-with-phoebe/">AI Agents</a>. If your documents no longer fit, go to <a href="https://phoebefu6.github.io/learn-rag-with-phoebe/">Learn RAG</a>. If people depend on the answers, go to <a href="https://phoebefu6.github.io/learn-ai-evals-with-phoebe/">Learn Evals</a>.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 6 of 6 · learn-context-engineering-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a5-long-chats-and-memory.html">← Prev: Long chats and memory</a> &nbsp;·&nbsp; <a href="../index.html">Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

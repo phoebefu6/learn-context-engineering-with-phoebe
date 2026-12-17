@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 2 of 6. Decide for every part of a request whether it is always sent, sent when needed, or never sent, and give each part a limit in tokens.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Give every part a budget - learn context engineering with phoebe">
+<meta property="og:description" content="Session 2 of 6. Decide for every part of a request whether it is always sent, sent when needed, or never sent, and give each part a limit in tokens.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/courses/a2-give-every-part-a-budget.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Give every part a budget - learn context engineering with phoebe">
+<meta name="twitter:description" content="Session 2 of 6. Decide for every part of a request whether it is always sent, sent when needed, or never sent, and give each part a limit in tokens.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 2 · Give every part a budget - learn context engineering with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-context-engineering-with-phoebe</a> / Session 2 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Context Engineering · Session 2 of 6</div>
+    <h1>Give every part a <span class="accent">budget</span></h1>
+    <p class="sub">A context map shows what is in the request today. A budget says what should be in it tomorrow. Without one, each part grows until something breaks. Today you give every part a rule, a limit and a person who looks after it. It fits on one page.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Foundational</span>
+      <span class="chip audience">People who decide what an assistant is sent</span>
+      <span class="chip audience">No code needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Three groups, limits, the right order</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: write your context budget</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">In <a href="a1-what-does-it-see.html">session 1</a> you drew a context map and found the largest part. Now you decide what may stay. The example is <strong>Skerrow Ferries, a constructed ferry company</strong>. Its assistant helps staff at the ticket desk on a storm day. One turn is one message from staff and one answer, and the day has 40 turns. The company and the day are made up. The programs and their numbers are real: you can run them.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> A one-page context budget: each part, its limit in tokens, its rule (always, when needed, never), and who looks after it. It also says what is cut first when the space runs out.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers three groups</span>
+      <h2>Always, when needed, never</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Each part of a request needs a reason to be there. Some parts are needed for every answer. Some are needed for a few answers. Some are never needed, and they come along because nobody stopped them. Sort first, and count later.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three lanes lead to one request. In the first lane, the instructions and the question go straight in. In the second lane, a handbook page and a tool reply wait at an open door that opens only when the question needs them. In the third lane, crew codes and old lists stop at a closed door.">
+        <defs>
+          <filter id="a2aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2aB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a2aH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a2aI { font: 400 11px Inter, sans-serif; fill: #16213A; }
+          .a2aL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a2aN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a2aR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a2aS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a2aSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 46 L76 46 L92 62 L92 110 L40 110 Z" fill="#CFDCF6"/><path d="M76 46 L76 62 L92 62"/><path d="M52 76 L80 76" stroke="#4A5874" stroke-width="1.4"/><path d="M52 89 L66 89" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M134 56 L190 56 Q200 56 200 66 L200 80 Q200 90 190 90 L162 90 L144 104 L146 90 L134 90 Q124 90 124 80 L124 66 Q124 56 134 56 Z" fill="#CFDCF6"/>
+          <path d="M290 82 L604 82" marker-end="url(#a2aAr)"/>
+          <path d="M30 144 L596 144" fill="none" stroke-dasharray="6 5"/>
+          <path d="M40 162 L76 162 L92 178 L92 226 L40 226 Z" fill="#EAF7FE"/><path d="M76 162 L76 178 L92 178"/><path d="M52 192 L80 192" stroke="#4A5874" stroke-width="1.4"/><path d="M52 205 L66 205" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M142 173 L142 215 C142 227 202 227 202 215 L202 173 Z" fill="#EAF7FE"/><ellipse cx="172.0" cy="173" rx="30.0" ry="9" fill="#FFFFFF"/>
+          <path d="M220 198 L276 198" marker-end="url(#a2aAr)"/>
+          <g transform="translate(290 156) scale(1.0)"><rect x="8" y="6" width="38" height="68"/><path d="M8 6 L28 14 L28 82 L8 74 Z" fill="#8AD4F7"/><path d="M0 74 L54 74"/></g>
+          <path d="M356 198 L604 198" marker-end="url(#a2aAr)"/>
+          <path d="M30 260 L596 260" fill="none" stroke-dasharray="6 5"/>
+          <path d="M40 278 L76 278 L92 294 L92 342 L40 342 Z" fill="#FEF2F2"/><path d="M76 278 L76 294 L92 294"/><path d="M52 308 L80 308" stroke="#4A5874" stroke-width="1.4"/><path d="M52 321 L66 321" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M128 284 L156 284 L172 300 L172 340 L128 340 Z" fill="#FEF2F2"/><path d="M156 284 L156 300 L172 300"/><path d="M140 314 L160 314" stroke="#4A5874" stroke-width="1.4"/><path d="M140 327 L146 327" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M140 278 L168 278 L184 294 L184 334 L140 334 Z" fill="#FEF2F2"/><path d="M168 278 L168 294 L184 294"/><path d="M152 308 L172 308" stroke="#4A5874" stroke-width="1.4"/><path d="M152 321 L158 321" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M220 312 L276 312" marker-end="url(#a2aAr)" stroke="#991B1B"/>
+          <g transform="translate(290 272) scale(1.0)"><rect x="8" y="6" width="38" height="68" fill="#FEF2F2"/><circle cx="39" cy="42" r="2.5"/><path d="M0 74 L54 74"/></g>
+          <rect x="620" y="46" width="230" height="300" rx="8" fill="#F1F6FE"/><path d="M620 64 L850 64"/><circle cx="631" cy="55" r="2"/><circle cx="640" cy="55" r="2"/>
+          <path d="M640 84 L676 84 L692 100 L692 148 L640 148 Z" fill="#CFDCF6"/><path d="M676 84 L676 100 L692 100"/><path d="M652 114 L680 114" stroke="#4A5874" stroke-width="1.4"/><path d="M652 127 L666 127" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M730 92 L786 92 Q796 92 796 102 L796 116 Q796 126 786 126 L758 126 L740 140 L742 126 L730 126 Q720 126 720 116 L720 102 Q720 92 730 92 Z" fill="#CFDCF6"/>
+          <path d="M640 178 L676 178 L692 194 L692 242 L640 242 Z" fill="#8AD4F7"/><path d="M676 178 L676 194 L692 194"/><path d="M652 208 L680 208" stroke="#4A5874" stroke-width="1.4"/><path d="M652 221 L666 221" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M728 189 L728 231 C728 243 788 243 788 231 L788 189 Z" fill="#8AD4F7"/><ellipse cx="758.0" cy="189" rx="30.0" ry="9" fill="#FFFFFF"/>
+          <path d="M640 268 L640 326 L830 326 L830 268" fill="none" stroke-dasharray="6 5"/>
+        </g>
+        <text class="a2aH" x="30" y="28">WHAT COULD BE SENT</text>
+        <text class="a2aH" x="620" y="28">WHAT IS SENT</text>
+        <text class="a2aS" x="66" y="128" text-anchor="middle">instructions</text>
+        <text class="a2aI" x="136" y="77.0">lift?</text>
+        <text class="a2aS" x="166" y="128" text-anchor="middle">the question</text>
+        <text class="a2aB" x="290" y="68">ALWAYS</text>
+        <text class="a2aS" x="290" y="104">Every answer needs them.</text>
+        <text class="a2aS" x="66" y="244" text-anchor="middle">handbook page</text>
+        <text class="a2aS" x="172" y="244" text-anchor="middle">tool reply</text>
+        <text class="a2aB" x="372" y="182">WHEN NEEDED</text>
+        <text class="a2aS" x="372" y="220">The door opens for this question,</text>
+        <text class="a2aS" x="372" y="236">and closes again after it.</text>
+        <text class="a2aS" x="66" y="360" text-anchor="middle">crew codes</text>
+        <text class="a2aS" x="158" y="360" text-anchor="middle">old lists</text>
+        <text class="a2aR" x="372" y="306">NEVER</text>
+        <text class="a2aS" x="372" y="324">They cost space, and no answer uses them.</text>
+        <text class="a2aI" x="732" y="113.0">lift?</text>
+        <text class="a2aL" x="735" y="284" text-anchor="middle">room for the answer</text>
+        <text class="a2aN" x="30" y="384">The question at the desk was about a lift, so the page about lifts and the list of sailings came in.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one lane is open, one has a door, and one stays closed</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>How to sort a part<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Group</th><th>Ask</th><th>At the ferry desk</th></tr></thead>
+          <tbody>
+            <tr><td>Always</td><td>Would nearly every answer be worse without it?</td><td>Instructions, descriptions of the tools, the question</td></tr>
+            <tr><td>When needed</td><td>Which questions need it?</td><td>Handbook parts, tool replies, facts from this morning</td></tr>
+            <tr><td>Never</td><td>Can you name one question that needs it?</td><td>Crew codes, old lists, card numbers</td></tr>
+          </tbody>
+        </table><p>A tool reply is the text that another system sends back, such as a list of sailings. It is needed when somebody asks about a sailing. It is not needed for a question about a dog.</p><p>Most arguments are about the middle group. That is normal. If two people do not agree, write down the question that would need the part.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Two kinds of never<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Crew codes are useless here. They are harmless, and they take space. Card numbers are different. They can hurt a person if they are seen in a log or repeated in an answer.</p><p>So write the reason next to each "never". "Too long" can change when the window grows. "Private" does not change.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Do not sort by what you have<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Many budgets start from the list of documents that exist. Then everything finds a reason to stay. Start from questions: take ten that people really asked, and write what each answer needed. Parts that nobody needed in ten questions go to "when needed" or to "never".</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The field that nobody could explain.</strong> At constructed Skerrow Ferries, every sailing in a list came with a fuel plan and a crew code. The person who runs the assistant asked the desk which question needs them. Nobody knew one. The two fields had been in the first version because the system sends them. They had travelled with every list since then.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers limits and what goes first</span>
+      <h2>Give each part a number, and decide what is cut first</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The window is the largest number of tokens that fit in one request. A token is a short piece of text, about four characters in English. Start from the window, keep room for the answer, and share out the rest. Then decide, on a quiet day, what goes first when the space runs out.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A line chart over 40 turns with a limit at 10,000 tokens. With every tool reply kept, the request crosses the limit at turn 22 and reaches 15,302: 4 of 12 questions are ready. With only the newest reply and all the chat it reaches 5,676: 10 of 12 ready. With the last six turns of chat as well, it stays near 4,000: 8 of 12 ready.">
+        <defs>
+          <filter id="a2bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2bB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a2bH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a2bL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a2bN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a2bR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a2bS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a2bSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M90 290 L664 290" fill="none"/>
+          <path d="M90 50 L90 290" fill="none"/>
+          <path d="M90 140 L664 140" fill="none" stroke-dasharray="6 5" stroke="#991B1B"/>
+          <path d="M90.0 253.1 L104.5 234.1 L119.0 233.2 L133.5 232.4 L148.0 231.3 L162.5 230.5 L177.0 211.8 L191.5 210.9 L206.0 192.3 L220.5 191.4 L235.0 190.6 L249.5 189.8 L264.0 171.0 L278.5 169.7 L293.0 168.8 L307.5 150.0 L322.0 149.1 L336.5 148.3 L351.0 147.5 L365.5 146.7 L380.0 146.0 L394.5 127.2 L409.0 126.4 L423.5 125.7 L438.0 124.9 L452.5 106.2 L467.0 105.8 L481.5 105.2 L496.0 104.4 L510.5 103.8 L525.0 103.2 L539.5 84.3 L554.0 83.5 L568.5 82.9 L583.0 82.0 L597.5 63.1 L612.0 62.4 L626.5 61.9 L641.0 61.1 L655.5 60.5" fill="none" stroke-width="2.5"/>
+          <path d="M90.0 253.1 L104.5 234.1 L119.0 233.2 L133.5 232.4 L148.0 231.3 L162.5 230.5 L177.0 229.7 L191.5 229.8 L206.0 230.1 L220.5 230.1 L235.0 230.1 L249.5 230.4 L264.0 230.1 L278.5 247.6 L293.0 247.6 L307.5 230.1 L322.0 230.0 L336.5 230.0 L351.0 230.1 L365.5 230.2 L380.0 230.1 L394.5 230.2 L409.0 230.3 L423.5 230.5 L438.0 230.3 L452.5 230.6 L467.0 230.9 L481.5 230.9 L496.0 231.0 L510.5 231.1 L525.0 231.3 L539.5 231.2 L554.0 231.0 L568.5 230.8 L583.0 230.6 L597.5 230.5 L612.0 230.3 L626.5 230.5 L641.0 230.7 L655.5 230.6" fill="none" stroke-dasharray="6 5"/>
+          <path d="M90.0 253.1 L104.5 234.1 L119.0 233.2 L133.5 232.4 L148.0 231.3 L162.5 230.5 L177.0 229.7 L191.5 228.9 L206.0 228.2 L220.5 227.4 L235.0 226.6 L249.5 225.8 L264.0 224.9 L278.5 241.6 L293.0 240.7 L307.5 222.4 L322.0 221.5 L336.5 220.8 L351.0 220.0 L365.5 219.2 L380.0 218.4 L394.5 217.7 L409.0 216.8 L423.5 216.2 L438.0 215.4 L452.5 214.7 L467.0 214.2 L481.5 213.6 L496.0 212.8 L510.5 212.2 L525.0 211.6 L539.5 210.7 L554.0 209.9 L568.5 209.3 L583.0 208.4 L597.5 207.5 L612.0 206.8 L626.5 206.3 L641.0 205.5 L655.5 204.9" fill="none" stroke="#1E40AF" stroke-width="5"/>
+          <circle cx="394.5" cy="127.2" r="6" fill="#FEF2F2"/>
+        </g>
+        <text class="a2bH" x="30" y="28">SIZE OF THE REQUEST IN TOKENS, TURN 1 TO 40</text>
+        <text class="a2bS" x="80" y="294" text-anchor="end">0</text>
+        <text class="a2bS" x="80" y="219" text-anchor="end">5,000</text>
+        <text class="a2bR" x="80" y="144" text-anchor="end">10,000</text>
+        <text class="a2bR" x="104" y="128">The window ends here. Above it, the request fails.</text>
+        <text class="a2bR" x="394" y="108" text-anchor="end">turn 22</text>
+        <text class="a2bL" x="672" y="62">Keep every reply</text>
+        <text class="a2bR" x="672" y="79">4 of 12 ready</text>
+        <text class="a2bB" x="672" y="196">Newest reply, all the chat</text>
+        <text class="a2bB" x="672" y="213">10 of 12 ready</text>
+        <text class="a2bL" x="672" y="240">Newest reply, last 6 turns</text>
+        <text class="a2bS" x="672" y="257">8 of 12 ready</text>
+        <text class="a2bS" x="286" y="274">turn 14: the newest reply is one short booking</text>
+        <text class="a2bS" x="97" y="308" text-anchor="middle">turn 1</text>
+        <text class="a2bS" x="373" y="308" text-anchor="middle">turn 20</text>
+        <text class="a2bS" x="655" y="308" text-anchor="middle">turn 40</text>
+        <text class="a2bN" x="30" y="334">Constructed day, real measurement. Ready means that the needed facts are in the text. It does not mean a good answer.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - cutting old tool replies saves the day, and cutting the chat as well loses facts</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Four steps to the numbers<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <ol><li><strong>Write the size of the window.</strong> In our exercise it is 10,000 tokens, small on purpose.</li><li><strong>Keep room for the answer.</strong> The answer is also counted in the window. If the request fills everything, there is no space left to write.</li><li><strong>Give each part a limit.</strong> Take its size from your context map and add a little.</li><li><strong>Leave some space free.</strong> One day somebody will paste a long email.</li></ol><p>A limit is a decision and not a forecast. If a part is larger than its limit, something must be shortened or left out. Your application has to do that, because the model does not.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>What to cut first<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>On the storm day, staff ask twelve questions that need a fact. With every tool reply kept, only 4 are ready, and 19 of 40 requests are too big. Keep only the newest reply, and 10 are ready. Nothing is too big any more.</p><p>It is tempting to continue and to cut the chat too. Then the number falls to 8. The need for a lift from turn 2 and the agreed 40 pounds from turn 11 are gone. One question gets better: the old storm rule is no longer next to the new one.</p><p>So old tool replies go first. You can ask the system for a new list at any time. Nobody can ask it what the duty manager said this morning.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>When is an old reply worth keeping?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The newest reply is a simple rule, and it has a cost. At turn 33 the deck crew ask how long a camper is. The length was in a tool reply from turn 14, and that reply is gone. The assistant could look up the booking again. It could also have written the length down. Session 5 shows how to keep one value without keeping the whole reply.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A light cut, with a name.</strong> Anthropic, the company behind Claude, gives the same advice for long work. It writes: "One of the safest lightest touch forms of compaction is tool result clearing". Compaction means that a long text is made shorter so that the work can continue. Tool result clearing removes old tool replies and leaves the rest. Keep in mind that this is advice from a company about its own models. Our storm day, which is constructed, points the same way.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers order and price</span>
+      <h2>Put stable text first and changing text last</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The order of the parts can change the price. Many providers store the beginning of a request for a short time. If the next request begins with exactly the same text, that beginning can be cheaper. This is called caching.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three requests are compared with the saved text of the request before. In the first, instructions, handbook and chat match, and only the new message is new. In the second, the time stands first, so nothing after it matches. In the third, an old list was taken out of the middle, so the match ends at the gap.">
+        <defs>
+          <filter id="a2cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2cA { font: 700 11px Inter, sans-serif; fill: #172554; }
+          .a2cB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a2cH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a2cI { font: 400 11px Inter, sans-serif; fill: #16213A; }
+          .a2cL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a2cN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a2cR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a2cS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a2cSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="560" y="16" width="22" height="14" rx="6" fill="#8AD4F7"/>
+          <rect x="738" y="16" width="22" height="14" rx="6" fill="#FFFFFF"/>
+          <rect x="30" y="74" width="130" height="44" rx="3" fill="#8AD4F7"/><circle cx="38" cy="82" r="2"/><circle cx="38" cy="110" r="2"/><circle cx="152" cy="82" r="2"/><circle cx="152" cy="110" r="2"/>
+          <rect x="172" y="74" width="210" height="44" rx="3" fill="#8AD4F7"/><circle cx="180" cy="82" r="2"/><circle cx="180" cy="110" r="2"/><circle cx="374" cy="82" r="2"/><circle cx="374" cy="110" r="2"/>
+          <rect x="394" y="74" width="250" height="44" rx="3" fill="#8AD4F7"/><circle cx="402" cy="82" r="2"/><circle cx="402" cy="110" r="2"/><circle cx="636" cy="82" r="2"/><circle cx="636" cy="110" r="2"/>
+          <path d="M684 74 L814 74 Q824 74 824 84 L824 100 Q824 110 814 110 L712 110 L694 124 L696 110 L684 110 Q674 110 674 100 L674 84 Q674 74 684 74 Z" fill="#FFFFFF"/>
+          <path d="M658 64 L658 130" fill="none" stroke-width="4"/>
+          <path d="M44 198 m-16 0 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 M44 198 L44 188 M44 198 L52 202" fill="none"/>
+          <path d="M22 172 L22 226" fill="none" stroke="#991B1B" stroke-width="4"/>
+          <rect x="76" y="176" width="130" height="44" rx="3" fill="#FFFFFF"/><circle cx="84" cy="184" r="2"/><circle cx="84" cy="212" r="2"/><circle cx="198" cy="184" r="2"/><circle cx="198" cy="212" r="2"/>
+          <rect x="218" y="176" width="210" height="44" rx="3" fill="#FFFFFF"/><circle cx="226" cy="184" r="2"/><circle cx="226" cy="212" r="2"/><circle cx="420" cy="184" r="2"/><circle cx="420" cy="212" r="2"/>
+          <rect x="440" y="176" width="204" height="44" rx="3" fill="#FFFFFF"/><circle cx="448" cy="184" r="2"/><circle cx="448" cy="212" r="2"/><circle cx="636" cy="184" r="2"/><circle cx="636" cy="212" r="2"/>
+          <path d="M684 176 L814 176 Q824 176 824 186 L824 202 Q824 212 814 212 L712 212 L694 226 L696 212 L684 212 Q674 212 674 202 L674 186 Q674 176 684 176 Z" fill="#FFFFFF"/>
+          <rect x="30" y="278" width="130" height="44" rx="3" fill="#8AD4F7"/><circle cx="38" cy="286" r="2"/><circle cx="38" cy="314" r="2"/><circle cx="152" cy="286" r="2"/><circle cx="152" cy="314" r="2"/>
+          <rect x="172" y="278" width="150" height="44" rx="3" fill="#8AD4F7"/><circle cx="180" cy="286" r="2"/><circle cx="180" cy="314" r="2"/><circle cx="314" cy="286" r="2"/><circle cx="314" cy="314" r="2"/>
+          <path d="M348 278 L444 278 L444 322 L348 322 Z" fill="none" stroke-dasharray="6 5" stroke="#991B1B"/>
+          <path d="M335 268 L335 334" fill="none" stroke="#991B1B" stroke-width="4"/>
+          <rect x="458" y="278" width="186" height="44" rx="3" fill="#FFFFFF"/><circle cx="466" cy="286" r="2"/><circle cx="466" cy="314" r="2"/><circle cx="636" cy="286" r="2"/><circle cx="636" cy="314" r="2"/>
+          <path d="M684 278 L814 278 Q824 278 824 288 L824 304 Q824 314 814 314 L712 314 L694 328 L696 314 L684 314 Q674 314 674 304 L674 288 Q674 278 684 278 Z" fill="#FFFFFF"/>
+        </g>
+        <text class="a2cH" x="30" y="28">COMPARED WITH THE REQUEST BEFORE</text>
+        <text class="a2cS" x="590" y="28">the same, can be cheaper</text>
+        <text class="a2cS" x="768" y="28">normal price</text>
+        <text class="a2cB" x="30" y="62">Stable text first</text>
+        <text class="a2cL" x="95" y="101" text-anchor="middle">instructions</text>
+        <text class="a2cL" x="277" y="101" text-anchor="middle">handbook</text>
+        <text class="a2cL" x="519" y="101" text-anchor="middle">chat so far</text>
+        <text class="a2cI" x="686" y="96.0">the new message</text>
+        <text class="a2cR" x="30" y="164">The time of day first</text>
+        <text class="a2cL" x="141" y="203" text-anchor="middle">instructions</text>
+        <text class="a2cL" x="323" y="203" text-anchor="middle">handbook</text>
+        <text class="a2cL" x="542" y="203" text-anchor="middle">chat so far</text>
+        <text class="a2cI" x="686" y="198.0">the new message</text>
+        <text class="a2cA" x="30" y="266">An old list was cleared from the middle</text>
+        <text class="a2cL" x="95" y="305" text-anchor="middle">instructions</text>
+        <text class="a2cL" x="247" y="305" text-anchor="middle">handbook</text>
+        <text class="a2cR" x="396" y="305" text-anchor="middle">old list</text>
+        <text class="a2cL" x="551" y="305" text-anchor="middle">chat so far</text>
+        <text class="a2cI" x="686" y="300.0">the new message</text>
+        <text class="a2cN" x="30" y="360">The thick line marks the first difference. Everything after it is read as new. The drawing is not to scale.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the saving ends at the first difference</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>An order that works<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>OpenAI writes in its documentation: "Cache reuse requires the entire rendered prefix to match." A prefix is the beginning of a text. So one changed word near the top makes all of the rest new. Their advice: "Put stable developer instructions and shared reference material first."</p><table class="clean">
+          <thead><tr><th>Place</th><th>Part</th><th>Changes</th></tr></thead>
+          <tbody>
+            <tr><td>First</td><td>Instructions, tool descriptions</td><td>A few times a year</td></tr>
+            <tr><td>Next</td><td>Documents that are always sent</td><td>When the document changes</td></tr>
+            <tr><td>Then</td><td>The chat</td><td>Grows at the end</td></tr>
+            <tr><td>Last</td><td>The newest tool reply, the time, the question</td><td>Every turn</td></tr>
+          </tbody>
+        </table><p>How much you save depends on the provider and on the model. <a href="https://phoebefu6.github.io/learn-llm-inference-with-phoebe/">LLM Inference</a> explains these prices.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Two good rules that disagree<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Part 2 said: clear old tool replies. Part 3 says: do not change the beginning. Both are right, and they pull in different directions. The Claude documentation names the cost of clearing: "Invalidates cached prompt prefixes when content is cleared." In plain words, after clearing you pay the normal price again for what follows the gap.</p><p>A fair way to decide: if the request might not fit, clear. If it fits easily, clear less often and more at one time. You can also keep tool replies at the end, where a change costs little.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What the cost in our exercise leaves out<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The exercise uses one price for all input: $2.00 for a million tokens, the price of Claude Sonnet 5.5 on 17 December 2026. It has no caching and no price for answers. With caching, a design that sends the same beginning each time would cost less than it shows.</p><p>So use the exercise to compare sizes. Use the bill of your provider to compare costs.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>One company puts the cache first.</strong> Manus, a company that makes an assistant, wrote in July 2025 that the cache hit rate "is the single most important metric for a production-stage AI agent". The cache hit rate is the share of the input that was already stored. They write about their own product, where one task has many steps and the input is about 100 times as long as the output. Your assistant may be different. If people ask one question and leave, the order of the parts matters less to you than it does to them.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Your context budget</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Try the cuts on the storm day first. Then write the budget for your own assistant, with your context map from session 1 next to you. A table in a document is enough.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A person guesses, turns two dials, and writes a budget. Below, a bar of 10,000 tokens is divided to scale: instructions 400, question 100, handbook 2,100, newest tool reply 1,300, chat 2,500, notes 200, answer 1,000, and 2,400 left free.">
+        <defs>
+          <filter id="a2dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a2dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a2dB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a2dH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a2dI { font: 400 11px Inter, sans-serif; fill: #16213A; }
+          .a2dL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a2dN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a2dS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a2dSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(50 30) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFDCF6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFDCF6"/></g>
+          <path d="M118 32 L214 32 Q224 32 224 42 L224 58 Q224 68 214 68 L146 68 L128 82 L130 68 L118 68 Q108 68 108 58 L108 42 Q108 32 118 32 Z" fill="#FFFFFF"/>
+          <path d="M246 66 L306 66" marker-end="url(#a2dAr)"/>
+          <g transform="translate(322 28) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#8AD4F7"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <g transform="translate(404 28) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#8AD4F7"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M492 66 L552 66" marker-end="url(#a2dAr)"/>
+          <path d="M576 24 L626 24 L642 40 L642 104 L576 104 Z" fill="#8AD4F7"/><path d="M626 24 L626 40 L642 40"/><path d="M588 54 L630 54" stroke="#4A5874" stroke-width="1.4"/><path d="M588 67 L616 67" stroke="#4A5874" stroke-width="1.4"/><path d="M588 80 L630 80" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M662 66 L718 66" marker-end="url(#a2dAr)"/>
+          <g transform="translate(738 30) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFDCF6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFDCF6"/></g>
+          <g transform="translate(792 30) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#8AD4F7"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#8AD4F7"/></g>
+          <rect x="40" y="206" width="32" height="50" rx="6" fill="#CFDCF6"/>
+          <rect x="72" y="206" width="8" height="50" rx="6" fill="#1E3A8A"/>
+          <rect x="80" y="206" width="168" height="50" rx="6" fill="#EAF7FE"/>
+          <rect x="248" y="206" width="200" height="50" rx="6" fill="#CFDCF6"/>
+          <rect x="448" y="206" width="16" height="50" rx="6" fill="#8AD4F7"/>
+          <rect x="464" y="206" width="104" height="50" rx="6" fill="#EAF7FE"/>
+          <rect x="568" y="206" width="80" height="50" rx="6" fill="#8AD4F7"/>
+          <rect x="648" y="206" width="192" height="50" rx="6" fill="#FFFFFF"/>
+          <path d="M56 260 L56 276" fill="none"/>
+          <path d="M76 260 L76 268 L150 268 L150 276" fill="none"/>
+          <path d="M456 260 L456 276" fill="none"/>
+        </g>
+        <text class="a2dI" x="120" y="54.0">I think 6 of 12</text>
+        <text class="a2dL" x="130" y="124" text-anchor="middle">Guess first</text>
+        <text class="a2dS" x="130" y="142" text-anchor="middle">3 min</text>
+        <text class="a2dL" x="398" y="124" text-anchor="middle">Try four designs</text>
+        <text class="a2dS" x="398" y="142" text-anchor="middle">5 min</text>
+        <text class="a2dB" x="609" y="124" text-anchor="middle">Write the limits</text>
+        <text class="a2dS" x="609" y="142" text-anchor="middle">9 min</text>
+        <text class="a2dL" x="787" y="124" text-anchor="middle">Test with a partner</text>
+        <text class="a2dS" x="787" y="142" text-anchor="middle">5 min</text>
+        <text class="a2dH" x="30" y="190">SKERROW'S BUDGET: 10,000 TOKENS, TO SCALE</text>
+        <text class="a2dL" x="164" y="228" text-anchor="middle">handbook</text>
+        <text class="a2dS" x="164" y="245" text-anchor="middle">2,100</text>
+        <text class="a2dL" x="348" y="228" text-anchor="middle">chat</text>
+        <text class="a2dS" x="348" y="245" text-anchor="middle">2,500</text>
+        <text class="a2dL" x="516" y="228" text-anchor="middle">newest reply</text>
+        <text class="a2dS" x="516" y="245" text-anchor="middle">1,300</text>
+        <text class="a2dB" x="608" y="228" text-anchor="middle">answer</text>
+        <text class="a2dI" x="608" y="245" text-anchor="middle">1,000</text>
+        <text class="a2dL" x="744" y="228" text-anchor="middle">free</text>
+        <text class="a2dS" x="744" y="245" text-anchor="middle">2,400</text>
+        <text class="a2dL" x="30" y="292">instructions</text>
+        <text class="a2dS" x="30" y="308">400</text>
+        <text class="a2dL" x="134" y="292">question</text>
+        <text class="a2dS" x="134" y="308">100</text>
+        <text class="a2dL" x="456" y="292" text-anchor="middle">notes</text>
+        <text class="a2dS" x="456" y="308" text-anchor="middle">200</text>
+        <text class="a2dN" x="30" y="342">The free space is also part of the plan. It is for the day when somebody pastes a long email.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - guess, test, then share out the window</figcaption>
+    </figure>
+
+    <div id="ctx-bench" data-mode="budget"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show its main result.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Guess.</strong> Three minutes. The exercise has two choices: which tool replies stay, and how much of the chat stays. That makes four designs. Write down which one will have the most questions ready, and how many of the twelve.</p>
+      </div>
+      <div class="step">
+        <p><strong>Try all four.</strong> Five minutes. After each click, read two numbers: questions ready and largest request. Then choose the newest reply with recent chat, and click turns 18 and 30. Which fact is gone? Who could still know it?</p>
+        <div class="prompt-box good"><span class="label">★ What we measured, after you have tried</span>Tool replies   Chat           Ready   Too big  Largest
+all            all            4       19       15,302
+all            last 6 turns   4       18       13,608
+newest         all            10      none      5,676
+newest         last 6 turns   8       none      4,017
+
+With the newest reply and all the chat, two are not ready:
+turn 24 (the old rule is next to the new one) and
+turn 33 (the length of the camper is gone).</div>
+      </div>
+      <div class="step">
+        <p><strong>Write your budget.</strong> Nine minutes. Begin with the size of the window and the room for the answer. Then one line for each part of your context map: limit, rule, and who looks after it. Add up the numbers. If you do not know the window, ask the person who runs the assistant, or use the share in percent.</p>
+        <div class="prompt-box good"><span class="label">★ Skerrow's context budget</span>Window: 10,000 tokens
+
+Part            Limit  Rule         Who looks after it
+Instructions      400  always       runs the assistant
+Question          100  always       the desk
+Handbook        2,100  when needed  the duty manager
+Newest reply    1,300  when needed  runs the assistant
+Chat            2,500  always       runs the assistant
+Notes             200  when needed  the desk (session 5)
+Answer          1,000  keep free    runs the assistant
+Total           7,600
+Free            2,400
+
+Never: crew codes, old lists, card numbers (private)
+For now the whole handbook is sent: 2,077 tokens.
+Session 3 tests if a few parts are enough.</div>
+      </div>
+      <div class="step">
+        <p><strong>Decide what goes first.</strong> Five minutes. Write the order in which parts are cut when the space runs out. Then your partner plays a bad day: "The chat has twice its limit. What happens now?" Your page must give the answer.</p>
+        <div class="prompt-box good"><span class="label">★ Skerrow's order</span>When the request is above 9,000 tokens, with no room left
+for the answer:
+1. Old tool replies go. (They should be gone already.)
+2. Handbook parts that the question does not need go.
+3. Finished cases in the chat become one line each.
+Never cut: instructions, open cases, promises.
+If it still does not fit: tell the desk. Do not cut
+in silence.
+Largest request today: 5,676. With 1,000 for the answer,
+that is 6,676. It fits.</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A budget that decides nothing</span>Keep the context short.
+Include everything that is relevant.
+Remove old content if necessary.
+
+How short? Relevant for which question?
+Who removes it, and what goes first?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 3</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Show your budget to one person who uses the assistant. Ask which fact they would miss most. Change one line if they are right.</li>
+      <li>Find out what your application does when a part is larger than its limit. If nobody knows, write that down as an open point.</li>
+      <li>Look at the first ten lines of a real request. Is there a date, a time or a name that changes? Move it to the end and test that the answers are still good.</li>
+      <li>Choose the largest document in your "when needed" group. Write five questions that people ask about it, in their own words. You need them in session 3.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 2 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · A long day fills the window. You must cut something now. What goes first at the ferry desk?</p>
+      <button class="qopt" type="button">A · The chat of the morning, because it is the oldest text</button>
+      <button class="qopt" type="button">B · The handbook, because staff should know it by now</button>
+      <button class="qopt" type="button">C · Old tool replies, because the system can send a new one</button>
+      <button class="qopt" type="button">D · The instructions, because the model has seen them often</button>
+      <p class="qwhy">A new list can be requested at any time. A promise from the morning exists only in the chat. The model has not "seen" the instructions before: each request starts from nothing.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · Your assistant clears one old tool reply after every turn. The requests are short, but the bill went up. What is the likely reason?</p>
+      <button class="qopt" type="button">A · Each clearing changes the text near the start, so less of it is reused</button>
+      <button class="qopt" type="button">B · The model needs more time to understand a shorter text</button>
+      <button class="qopt" type="button">C · Short requests have a higher price for each token</button>
+      <button class="qopt" type="button">D · The tool replies are sent twice when they are cleared</button>
+      <p class="qwhy">A saved beginning can be reused only up to the first difference. If you change the middle every turn, what follows is paid at the normal price each time. Clear less often and more at once, or keep the replies at the end.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">3 · A team writes a budget where the parts add up to exactly the size of the window. What is missing?</p>
+      <button class="qopt" type="button">A · Nothing, because the window is used in the best way</button>
+      <button class="qopt" type="button">B · Room for the answer, and some free space for a long message</button>
+      <button class="qopt" type="button">C · A larger window, so that all the limits can be doubled</button>
+      <button class="qopt" type="button">D · A second model that checks the size of the parts</button>
+      <p class="qwhy">The answer is also counted in the window. And real days bring surprises, such as a long email. A larger window would be filled to the edge too, if the plan has no free space.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The four designs and their numbers</span><span class="note">Calculated in the page. The Python starter gives the same results. The day is constructed</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The answer counts toward the window too</span><span class="note">OpenAI documentation, conversation state, read December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Clearing old tool replies</span><span class="note">Anthropic, Effective context engineering for AI agents, 29 September 2025, read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">What clearing costs</span><span class="note">Claude documentation, context editing (beta), read December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Stable text first</span><span class="note">OpenAI documentation, prompt caching, read December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The cache hit rate as the main number</span><span class="note">Manus, 18 July 2025. A company about its own product, not a study</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Skerrow Ferries, its stories and its budget</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 2 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Three groups</b><span>Always, when needed, never. Write the reason for each never.</span></div>
+      <div class="cheat-item"><b>Start from the window</b><span>First keep room for the answer. Then share out the rest.</span></div>
+      <div class="cheat-item"><b>Old replies go first</b><span>10 of 12 ready. The system can send a new list.</span></div>
+      <div class="cheat-item"><b>Be careful with the chat</b><span>Cutting it too left 8 of 12. Promises live only there.</span></div>
+      <div class="cheat-item"><b>Stable first, changing last</b><span>The saving ends at the first difference.</span></div>
+      <div class="cheat-item"><b>A name on each line</b><span>A limit without a person is a wish.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Your budget has a line for documents. Session 3 makes that line smaller: how to send only the parts that a question needs, and what to do when the search brings the wrong one.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 2 of 6 · learn-context-engineering-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a1-what-does-it-see.html">← Prev: What does it actually see?</a> &nbsp;·&nbsp; <a href="a3-fetch-less-but-the-right-part.html">Next: Fetch less, but the right part →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/storm-data.js?v=1"></script>
+<script src="../assets/storm-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

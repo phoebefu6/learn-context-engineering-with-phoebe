@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 1 of 6. Lay out everything an assistant is sent in one request, measure each part, and find out what really fills the window.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="What does it actually see? - learn context engineering with phoebe">
+<meta property="og:description" content="Session 1 of 6. Lay out everything an assistant is sent in one request, measure each part, and find out what really fills the window.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/courses/a1-what-does-it-see.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What does it actually see? - learn context engineering with phoebe">
+<meta name="twitter:description" content="Session 1 of 6. Lay out everything an assistant is sent in one request, measure each part, and find out what really fills the window.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 1 · What does it actually see? - learn context engineering with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-context-engineering-with-phoebe</a> / Session 1 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Context Engineering · Session 1 of 6</div>
+    <h1>What does it <span class="accent">actually see</span>?</h1>
+    <p class="sub">You wrote a good prompt, and the assistant still forgets things or uses an old fact. Before you change a word of the prompt, look at what travels with it. In a working assistant, your prompt is often a few percent of the text. This session shows you the rest.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Foundational</span>
+      <span class="chip audience">People who write prompts and run an assistant</span>
+      <span class="chip audience">No code needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · One request, its size, its limits</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: draw your context map</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">This is the start, and you can do all of it without code. The example is <strong>Skerrow Ferries, a constructed ferry company</strong>. Its assistant helps staff at the ticket desk on a stormy day. Staff write 40 messages between morning and evening. The company and the day are made up. The programs and their numbers are real, and you can run them on your own computer.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> A context map of one real request: every part, its size, who put it there, and whether the answer needed it. Most people find one part that is far larger than they thought.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers one request</span>
+      <h2>The assistant starts from nothing every time</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">When you send a message, the model does not remember the last one. Your application collects everything it wants the model to know and sends it again, as one long text. That text is the context. It is all that the model can see.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A tray is packed for each message. Five things go in: instructions, parts of the handbook, the chat so far, tool replies and the new question. The whole tray goes to the model, one answer comes back, and the tray is thrown away. The next message needs a new, fuller tray.">
+        <defs>
+          <filter id="a1aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="6" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1aB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a1aH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a1aI { font: 400 11px Inter, sans-serif; fill: #16213A; }
+          .a1aL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a1aN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a1aR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a1aS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a1aSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M36 46 L74 46 L90 62 L90 112 L36 112 Z" fill="#CFDCF6"/><path d="M74 46 L74 62 L90 62"/><path d="M48 76 L78 76" stroke="#4A5874" stroke-width="1.4"/><path d="M48 89 L64 89" stroke="#4A5874" stroke-width="1.4"/><path d="M48 102 L78 102" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M122 46 L160 46 L176 62 L176 112 L122 112 Z" fill="#CFDCF6"/><path d="M160 46 L160 62 L176 62"/><path d="M134 76 L164 76" stroke="#4A5874" stroke-width="1.4"/><path d="M134 89 L150 89" stroke="#4A5874" stroke-width="1.4"/><path d="M134 102 L164 102" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M130 52 L168 52 L184 68 L184 118 L130 118 Z" fill="#CFDCF6"/><path d="M168 52 L168 68 L184 68"/><path d="M142 82 L172 82" stroke="#4A5874" stroke-width="1.4"/><path d="M142 95 L158 95" stroke="#4A5874" stroke-width="1.4"/><path d="M142 108 L172 108" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M224 50 L266 50 Q276 50 276 60 L276 70 Q276 80 266 80 L252 80 L234 94 L236 80 L224 80 Q214 80 214 70 L214 60 Q214 50 224 50 Z" fill="#FFFFFF"/>
+          <path d="M236 88 L278 88 Q288 88 288 98 L288 108 Q288 118 278 118 L264 118 L246 132 L248 118 L236 118 Q226 118 226 108 L226 98 Q226 88 236 88 Z" fill="#FFFFFF"/>
+          <path d="M316 57 L316 107 C316 119 388 119 388 107 L388 57 Z" fill="#8AD4F7"/><ellipse cx="352.0" cy="57" rx="36.0" ry="9" fill="#FFFFFF"/>
+          <path d="M430 60 L494 60 Q504 60 504 70 L504 90 Q504 100 494 100 L458 100 L440 114 L442 100 L430 100 Q420 100 420 90 L420 70 Q420 60 430 60 Z" fill="#EAF7FE"/>
+          <path d="M30 156 L30 178 L520 178 L520 156" fill="none"/>
+          <path d="M530 166 L610 166" marker-end="url(#a1aAr)"/>
+          <rect x="622" y="98" width="130" height="92" rx="8" fill="#F1F6FE"/><path d="M622 116 L752 116"/><circle cx="633" cy="107" r="2"/><circle cx="642" cy="107" r="2"/>
+          <path d="M760 144 L806 144" marker-end="url(#a1aAr)"/>
+          <path d="M822 124 L854 124 Q864 124 864 134 L864 148 Q864 158 854 158 L850 158 L832 172 L834 158 L822 158 Q812 158 812 148 L812 134 Q812 124 822 124 Z" fill="#FFFFFF"/>
+          <path d="M30 236 L850 236" fill="none"/>
+          <rect x="40" y="284" width="60" height="30" rx="6" fill="#CFDCF6"/>
+          <rect x="150" y="284" width="150" height="30" rx="6" fill="#CFDCF6"/>
+          <rect x="350" y="284" width="380" height="30" rx="6" fill="#8AD4F7"/>
+        </g>
+        <text class="a1aH" x="30" y="28">YOUR APPLICATION PACKS</text>
+        <text class="a1aS" x="63" y="130" text-anchor="middle">instructions</text>
+        <text class="a1aS" x="152" y="136" text-anchor="middle">handbook</text>
+        <text class="a1aI" x="226" y="69.0">...</text>
+        <text class="a1aI" x="238" y="107.0">...</text>
+        <text class="a1aS" x="250" y="142" text-anchor="middle">chat so far</text>
+        <text class="a1aS" x="352" y="136" text-anchor="middle">tool replies</text>
+        <text class="a1aI" x="432" y="84.0">lift?</text>
+        <text class="a1aS" x="462" y="136" text-anchor="middle">the question</text>
+        <text class="a1aB" x="275" y="202" text-anchor="middle">one request, one long text</text>
+        <text class="a1aL" x="687" y="214" text-anchor="middle">the model</text>
+        <text class="a1aS" x="687" y="152" text-anchor="middle">reads it all</text>
+        <text class="a1aI" x="824" y="145.0">Yes</text>
+        <text class="a1aS" x="838" y="182" text-anchor="middle">answer</text>
+        <text class="a1aH" x="30" y="264">THE SAME DAY, LATER</text>
+        <text class="a1aS" x="70" y="334" text-anchor="middle">turn 1</text>
+        <text class="a1aS" x="225" y="334" text-anchor="middle">turn 9</text>
+        <text class="a1aS" x="540" y="334" text-anchor="middle">turn 26</text>
+        <text class="a1aR" x="746" y="303">it only grows</text>
+        <text class="a1aN" x="30" y="362">Bars show the idea and are not to scale.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a new tray is packed for every message, and the model sees only the tray</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Why it feels like memory<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>An assistant that knows your name has been told your name again. OpenAI writes in its documentation: "each text generation request is independent and stateless". Stateless means that nothing stays from one request to the next.</p><p>So the question "Why did it forget?" becomes an easier one: "Was it in the text that we sent?" You can answer that by looking.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Five parts, and who puts them there<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Part</th><th>Who adds it</th><th>In the ferry example</th></tr></thead>
+          <tbody>
+            <tr><td>Instructions</td><td>The person who runs the assistant</td><td>Rules, tone, descriptions of four tools</td></tr>
+            <tr><td>Documents</td><td>Your application, or a search</td><td>A handbook with 20 parts</td></tr>
+            <tr><td>Chat</td><td>Staff and the assistant</td><td>Every message of the day</td></tr>
+            <tr><td>Tool replies</td><td>Other systems</td><td>Lists of sailings, one booking</td></tr>
+            <tr><td>The question</td><td>The person at the desk</td><td>One or two sentences</td></tr>
+          </tbody>
+        </table><p>A tool is a program that the assistant may ask for something, such as today's sailings. The reply goes into the context, and often stays there.</p><p>For wording the instructions, see <a href="https://phoebefu6.github.io/learn-prompt-engineering-with-phoebe/">Prompt Engineering</a>.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The name for this work<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>People call it context engineering. Anthropic, the company behind Claude, described the goal in September 2025: "finding the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome". In plain words: send everything the answer needs, and as little else as you can.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The prompt that was rewritten eleven times.</strong> At constructed Skerrow Ferries, the assistant gave a wrong end time for free changes. The person who runs it rewrote the instructions again and again, each time more strictly. Then they printed one whole request. The old rule from the morning was in it, and the new rule was not. No wording could have repaired that.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers how large it is</span>
+      <h2>Measure each part before you guess</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Models count text in tokens. A token is a short piece of text, often a part of a word. The window is the largest number of tokens that fit in one request. Measure the parts, and the largest one is usually a surprise.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One request at turn 26, measured. Tool replies are 15,305 tokens, a very long bar that crosses the window limit of 10,000. The handbook is 2,077, the chat 1,368, the instructions 363 and the question 15.">
+        <defs>
+          <filter id="a1bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1bB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a1bH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a1bL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a1bN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a1bR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a1bS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a1bSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="164" y="48" width="597" height="28" rx="6" fill="#8AD4F7"/>
+          <rect x="164" y="94" width="81" height="28" rx="6" fill="#CFDCF6"/>
+          <rect x="164" y="140" width="53" height="28" rx="6" fill="#CFDCF6"/>
+          <rect x="164" y="186" width="14" height="28" rx="6" fill="#CFDCF6"/>
+          <path d="M166 234 L166 258" fill="none" stroke-width="3"/>
+          <path d="M554 40 L554 262" fill="none" stroke-dasharray="6 5" stroke="#991B1B"/>
+        </g>
+        <text class="a1bH" x="30" y="28">TURN 26, WITH EVERYTHING: ABOUT 19,128 TOKENS</text>
+        <text class="a1bB" x="150" y="66" text-anchor="end">Tool replies</text>
+        <text class="a1bH" x="772" y="67">15,305</text>
+        <text class="a1bL" x="150" y="112" text-anchor="end">Handbook</text>
+        <text class="a1bL" x="256" y="113">2,077</text>
+        <text class="a1bL" x="150" y="158" text-anchor="end">Chat</text>
+        <text class="a1bL" x="228" y="159">1,368</text>
+        <text class="a1bL" x="150" y="204" text-anchor="end">Instructions</text>
+        <text class="a1bL" x="190" y="205">363</text>
+        <text class="a1bL" x="150" y="250" text-anchor="end">Question</text>
+        <text class="a1bL" x="178" y="251">15</text>
+        <text class="a1bR" x="562" y="226">The window holds 10,000.</text>
+        <text class="a1bS" x="562" y="244">This request fails.</text>
+        <text class="a1bN" x="30" y="290">Constructed day, real measurement. The window is small on purpose, so that one day can fill it.</text>
+        <text class="a1bN" x="30" y="314">Tokens are estimated: four characters for one token.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the question is 15 tokens, and 19,113 others travel with it</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>A good estimate without a tool<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Google's documentation gives two rules of thumb for its Gemini models: "a token is equivalent to about 4 characters", and "100 tokens is equal to about 60-80 English words." Paste the text into a document, look at the number of characters, and divide by four.</p><p>Other models and other languages differ, and code uses more. Even the official counter for Claude says: "The token count is an estimate." For a map, an estimate is enough.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>See it on the storm day<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The starter has a program that prints the map of any turn. It needs no key and no account.</p><pre><code>python map_request.py --turn 26        what is in one request, and how large is each part</code></pre><p>Early in the day, at turn 4, the same assistant sends 4,819 tokens. The handbook and one tool reply are about equal then. By turn 26 the tool replies are 80% of the text. Nobody decided that. Each list of sailings stayed, because nobody took it out.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>How large is a real window?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>In December 2026 the Claude documentation gives 1 million tokens for its newer models and 200,000 for others. These numbers change, so check them on the day you need them.</p><p>Our exercise uses 10,000, so that you can watch it fill up. With a larger window the same thing happens later, and every request costs more until then.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>What happens at the edge.</strong> The Claude documentation says: "Everything in the request counts toward the context window". If the input alone is too large, "the API returns a 400" error, and there is no answer. Some applications hide this. They quietly drop the oldest messages so that the request fits. Then you see no error, and the assistant has forgotten the morning. Ask which of the two your application does.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers more is not free</span>
+      <h2>A fact can be in view and still be hard to find</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">If the window is large, why not send everything? Two reasons. You pay for all of it, every time. And studies have found that models can use long texts less reliably. How much less is still debated.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two desks. On the left desk three papers lie open, and the person sees the needed one at once. On the right desk the same paper is under a tall pile, with two others that look almost the same. Both desks contain the answer.">
+        <defs>
+          <filter id="a1cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1cB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a1cH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a1cN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a1cR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a1cS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a1cSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(60 66) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFDCF6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFDCF6"/></g>
+          <path d="M150 62 L190 62 L206 78 L206 132 L150 132 Z" fill="#FFFFFF"/><path d="M190 62 L190 78 L206 78"/><path d="M162 92 L194 92" stroke="#4A5874" stroke-width="1.4"/><path d="M162 105 L180 105" stroke="#4A5874" stroke-width="1.4"/><path d="M162 118 L194 118" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M220 62 L260 62 L276 78 L276 132 L220 132 Z" fill="#8AD4F7"/><path d="M260 62 L260 78 L276 78"/><path d="M232 92 L264 92" stroke="#4A5874" stroke-width="1.4"/><path d="M232 105 L250 105" stroke="#4A5874" stroke-width="1.4"/><path d="M232 118 L264 118" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M290 62 L330 62 L346 78 L346 132 L290 132 Z" fill="#FFFFFF"/><path d="M330 62 L330 78 L346 78"/><path d="M302 92 L334 92" stroke="#4A5874" stroke-width="1.4"/><path d="M302 105 L320 105" stroke="#4A5874" stroke-width="1.4"/><path d="M302 118 L334 118" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M120 146 L370 146" fill="none"/>
+          <path d="M430 24 L430 262" fill="none" stroke-dasharray="6 5"/>
+          <g transform="translate(486 66) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFDCF6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFDCF6"/></g>
+          <path d="M570 40 L598 40 L614 56 L614 96 L570 96 Z" fill="#F1F6FE"/><path d="M598 40 L598 56 L614 56"/><path d="M582 70 L602 70" stroke="#4A5874" stroke-width="1.4"/><path d="M582 83 L588 83" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M610 40 L638 40 L654 56 L654 96 L610 96 Z" fill="#F1F6FE"/><path d="M638 40 L638 56 L654 56"/><path d="M622 70 L642 70" stroke="#4A5874" stroke-width="1.4"/><path d="M622 83 L628 83" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M650 40 L678 40 L694 56 L694 96 L650 96 Z" fill="#F1F6FE"/><path d="M678 40 L678 56 L694 56"/><path d="M662 70 L682 70" stroke="#4A5874" stroke-width="1.4"/><path d="M662 83 L668 83" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M690 40 L718 40 L734 56 L734 96 L690 96 Z" fill="#F1F6FE"/><path d="M718 40 L718 56 L734 56"/><path d="M702 70 L722 70" stroke="#4A5874" stroke-width="1.4"/><path d="M702 83 L708 83" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M730 40 L758 40 L774 56 L774 96 L730 96 Z" fill="#F1F6FE"/><path d="M758 40 L758 56 L774 56"/><path d="M742 70 L762 70" stroke="#4A5874" stroke-width="1.4"/><path d="M742 83 L748 83" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M770 40 L798 40 L814 56 L814 96 L770 96 Z" fill="#F1F6FE"/><path d="M798 40 L798 56 L814 56"/><path d="M782 70 L802 70" stroke="#4A5874" stroke-width="1.4"/><path d="M782 83 L788 83" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M570 70 L598 70 L614 86 L614 126 L570 126 Z" fill="#F1F6FE"/><path d="M598 70 L598 86 L614 86"/><path d="M582 100 L602 100" stroke="#4A5874" stroke-width="1.4"/><path d="M582 113 L588 113" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M610 70 L638 70 L654 86 L654 126 L610 126 Z" fill="#F1F6FE"/><path d="M638 70 L638 86 L654 86"/><path d="M622 100 L642 100" stroke="#4A5874" stroke-width="1.4"/><path d="M622 113 L628 113" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M650 70 L678 70 L694 86 L694 126 L650 126 Z" fill="#F1F6FE"/><path d="M678 70 L678 86 L694 86"/><path d="M662 100 L682 100" stroke="#4A5874" stroke-width="1.4"/><path d="M662 113 L668 113" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M690 70 L718 70 L734 86 L734 126 L690 126 Z" fill="#F1F6FE"/><path d="M718 70 L718 86 L734 86"/><path d="M702 100 L722 100" stroke="#4A5874" stroke-width="1.4"/><path d="M702 113 L708 113" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M730 70 L758 70 L774 86 L774 126 L730 126 Z" fill="#F1F6FE"/><path d="M758 70 L758 86 L774 86"/><path d="M742 100 L762 100" stroke="#4A5874" stroke-width="1.4"/><path d="M742 113 L748 113" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M770 70 L798 70 L814 86 L814 126 L770 126 Z" fill="#F1F6FE"/><path d="M798 70 L798 86 L814 86"/><path d="M782 100 L802 100" stroke="#4A5874" stroke-width="1.4"/><path d="M782 113 L788 113" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M690 72 L718 72 L734 88 L734 128 L690 128 Z" fill="#8AD4F7"/><path d="M718 72 L718 88 L734 88"/><path d="M702 102 L722 102" stroke="#4A5874" stroke-width="1.4"/><path d="M702 115 L708 115" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M610 72 L638 72 L654 88 L654 128 L610 128 Z" fill="#EAF7FE"/><path d="M638 72 L638 88 L654 88"/><path d="M622 102 L642 102" stroke="#4A5874" stroke-width="1.4"/><path d="M622 115 L628 115" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M770 40 L798 40 L814 56 L814 96 L770 96 Z" fill="#EAF7FE"/><path d="M798 40 L798 56 L814 56"/><path d="M782 70 L802 70" stroke="#4A5874" stroke-width="1.4"/><path d="M782 83 L788 83" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M550 146 L840 146" fill="none"/>
+          <rect x="30" y="190" width="370" height="62" rx="10" fill="#F1F6FE"/>
+          <rect x="460" y="190" width="390" height="62" rx="10" fill="#FEF2F2" stroke="#991B1B"/>
+        </g>
+        <text class="a1cH" x="30" y="28">THREE PAGES</text>
+        <text class="a1cB" x="248" y="170" text-anchor="middle">found at once</text>
+        <text class="a1cR" x="460" y="28">EVERYTHING WE HAVE</text>
+        <text class="a1cR" x="690" y="170" text-anchor="middle">it is here too, next to pages that look alike</text>
+        <text class="a1cH" x="42" y="217.0">You pay for every page, each time</text>
+        <text class="a1cS" x="42" y="233.0">Chat and documents are sent again with every message.</text>
+        <text class="a1cR" x="472" y="217.0">You pay more, and it may go wrong more often</text>
+        <text class="a1cS" x="472" y="233.0">How often depends on the model and the task.</text>
+        <text class="a1cN" x="30" y="292">A page that looks almost right is a special risk: an old rule, or the same list from this morning.</text>
+        <text class="a1cN" x="30" y="316">The drawing shows the idea. It is not a measurement.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the same fact on two desks</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What the studies say, and what they do not<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <table class="clean">
+          <thead><tr><th>Who</th><th>Found</th><th>Keep in mind</th></tr></thead>
+          <tbody>
+            <tr><td>Liu and others, 2023</td><td>Best results when the fact is at the beginning or the end</td><td>Models of 2023</td></tr>
+            <tr><td>Chroma, July 2025, 18 models</td><td>"performance grows increasingly unreliable as input length grows"</td><td>Chroma sells a search database, so it has an interest</td></tr>
+            <tr><td>Google, documentation</td><td>"~99% on a single query"</td><td>For one fact. With several facts, the accuracy is not the same</td></tr>
+          </tbody>
+        </table><p>These do not fully agree. The newest models are better than the old ones, and one clear fact is easier than five similar ones. The safe conclusion is small: do not assume that a fact was used because it was sent.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Pages that look alike<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Chroma also tested texts with one extra sentence that was close to the answer but wrong. They write: "Even a single distractor reduces performance relative to the baseline". A distractor is text that looks useful and is not.</p><p>Your assistant makes its own distractors. On the storm day, the list from the morning says that sailing SK114 is running. The newest list says that it is cancelled. Both are in the text.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>You pay again for the old part<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Each new message sends the chat again. OpenAI writes about its feature that links messages: "all previous input tokens for responses in the chain are billed as input tokens in the API." Providers offer a lower price for text that repeats exactly. Session 2 comes back to that.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A bigger window, the same mistake.</strong> At constructed Skerrow Ferries, somebody suggested a model with a larger window. The request at turn 26 fitted now, and the error was gone. The answer to "Is SK114 still running?" was still not certain, because seven lists of sailings were in the text and six of them said yes. The larger window had moved the problem from a clear error to a quiet one.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Your context map</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Use one real request of an assistant that you use or run. If you cannot see inside one, use the storm day. A document and a calculator are enough.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: choose one real question, list the parts that travel with it, measure each part, and mark the parts the answer needed. The result is a context map with one bar for each part.">
+        <defs>
+          <filter id="a1dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a1dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a1dB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a1dI { font: 400 11px Inter, sans-serif; fill: #16213A; }
+          .a1dL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a1dN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a1dS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a1dSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M44 54 L136 54 Q146 54 146 64 L146 94 Q146 104 136 104 L72 104 L54 118 L56 104 L44 104 Q34 104 34 94 L34 64 Q34 54 44 54 Z" fill="#FFFFFF"/>
+          <path d="M156 84 L206 84" marker-end="url(#a1dAr)"/>
+          <path d="M220 48 L252 48 L268 64 L268 110 L220 110 Z" fill="#CFDCF6"/><path d="M252 48 L252 64 L268 64"/><path d="M232 78 L256 78" stroke="#4A5874" stroke-width="1.4"/><path d="M232 91 L242 91" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M254 58 L286 58 L302 74 L302 120 L254 120 Z" fill="#CFDCF6"/><path d="M286 58 L286 74 L302 74"/><path d="M266 88 L290 88" stroke="#4A5874" stroke-width="1.4"/><path d="M266 101 L276 101" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M288 48 L320 48 L336 64 L336 110 L288 110 Z" fill="#CFDCF6"/><path d="M320 48 L320 64 L336 64"/><path d="M300 78 L324 78" stroke="#4A5874" stroke-width="1.4"/><path d="M300 91 L310 91" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M322 58 L354 58 L370 74 L370 120 L322 120 Z" fill="#CFDCF6"/><path d="M354 58 L354 74 L370 74"/><path d="M334 88 L358 88" stroke="#4A5874" stroke-width="1.4"/><path d="M334 101 L344 101" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M384 84 L430 84" marker-end="url(#a1dAr)"/>
+          <rect x="446" y="46" width="120" height="16" rx="6" fill="#8AD4F7"/>
+          <rect x="446" y="68" width="66" height="16" rx="6" fill="#CFDCF6"/>
+          <rect x="446" y="90" width="40" height="16" rx="6" fill="#CFDCF6"/>
+          <rect x="446" y="112" width="14" height="16" rx="6" fill="#CFDCF6"/>
+          <path d="M584 84 L634 84" marker-end="url(#a1dAr)"/>
+          <path d="M660 40 L728 40 L744 56 L744 138 L660 138 Z" fill="#8AD4F7"/><path d="M728 40 L728 56 L744 56"/><path d="M672 70 L732 70" stroke="#4A5874" stroke-width="1.4"/><path d="M672 83 L718 83" stroke="#4A5874" stroke-width="1.4"/>
+          <circle cx="684" cy="108" r="8" fill="#1E3A8A"/>
+          <circle cx="710" cy="108" r="8" fill="#FFFFFF"/>
+        </g>
+        <text class="a1dI" x="46" y="83.0">Which turn?</text>
+        <text class="a1dL" x="90" y="164" text-anchor="middle">One request</text>
+        <text class="a1dS" x="90" y="182" text-anchor="middle">4 min</text>
+        <text class="a1dL" x="298" y="164" text-anchor="middle">List the parts</text>
+        <text class="a1dS" x="298" y="182" text-anchor="middle">6 min</text>
+        <text class="a1dL" x="506" y="164" text-anchor="middle">Measure them</text>
+        <text class="a1dS" x="506" y="182" text-anchor="middle">7 min</text>
+        <text class="a1dB" x="702" y="164" text-anchor="middle">Mark what was needed</text>
+        <text class="a1dS" x="702" y="182" text-anchor="middle">5 min</text>
+        <text class="a1dN" x="30" y="226">No code: the map is a table with four columns.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one question, five parts, one honest map</figcaption>
+    </figure>
+
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Choose one request.</strong> Four minutes. Take a message where the assistant answered badly, late in a long chat if you can. Write the question and what went wrong.</p>
+        <div class="prompt-box good"><span class="label">★ Skerrow's choice</span>Turn 26, 15:10. "Please check the sailings again."
+What went wrong: no answer, only an error.</div>
+      </div>
+      <div class="step">
+        <p><strong>List the parts.</strong> Six minutes. Write every part that was sent: instructions, documents, chat, tool replies, the question. For each one, write who added it. If you run the assistant, look in its log. If you only use one, list what you can see, and write "hidden" for the rest. Ask the person who runs it.</p>
+      </div>
+      <div class="step">
+        <p><strong>Measure each part.</strong> Seven minutes. Characters divided by four. With the starter, run <code>python map_request.py --turn 26</code>. Add <code>--save</code> and you can read the whole request in a text file. It is long. Scroll through it once.</p>
+        <div class="prompt-box good"><span class="label">★ What the program prints</span>Turn 26: about 19,128 tokens. The window holds 10,000.
+  instructions     363    2%
+  handbook       2,077   11%
+  memory             0    0%
+  chat           1,368    7%
+  tool replies  15,305   80%
+  question          15    0%
+Too big by 9,128 tokens. The request would be refused.</div>
+      </div>
+      <div class="step">
+        <p><strong>Mark what the answer needed.</strong> Five minutes. Write yes, part of it, or no. Then show the map to a partner. They ask one thing: "Who decided that this part should be there?"</p>
+        <div class="prompt-box good"><span class="label">★ Skerrow's context map</span>Part           Tokens   Added by       Needed?
+Instructions      363   us             yes
+Handbook        2,077   us, all of it  no
+Chat            1,368   the desk       no
+Tool replies   15,305   7 old lists    the newest one
+Question           15   the desk       yes
+
+Largest part: tool replies, 80%
+Who decided that? Nobody</div>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A map that hides the problem</span>Our prompt is about one page.
+The model has a very large window.
+So size cannot be the problem.
+
+What else travels with that page?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 2</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Make a second map of the same assistant, from the beginning of a chat. Compare the two. Which part grew the most?</li>
+      <li>Find out what your application does when a request is too large: an error, or does it quietly drop the oldest text?</li>
+      <li>Read one whole request from the first line to the last. Mark every sentence that you did not know was there.</li>
+      <li>Look up the window and the input price of the model you use. Write both on your map, with today's date.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 1 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · In the afternoon, an assistant no longer knows a rule that staff told it in the morning. What do you check first?</p>
+      <button class="qopt" type="button">A · Whether the model has been changed since the morning</button>
+      <button class="qopt" type="button">B · Whether the rule was in the text of that request</button>
+      <button class="qopt" type="button">C · Whether the prompt tells it to remember everything</button>
+      <button class="qopt" type="button">D · Whether the rule was written clearly enough</button>
+      <p class="qwhy">The model sees only what is sent. If the rule was dropped, no wording and no other model can bring it back. If it was there, then look at the wording and at older versions of the rule.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">2 · A request has 19,000 tokens. Your instructions are 363 of them, and answers are getting worse. Where do you look first?</p>
+      <button class="qopt" type="button">A · At the instructions, because they have the most influence</button>
+      <button class="qopt" type="button">B · At the question, because it is so short</button>
+      <button class="qopt" type="button">C · At the largest part, and ask who put it there and why</button>
+      <button class="qopt" type="button">D · At the model, because a larger window would help</button>
+      <p class="qwhy">Start where the text is. In our example one part was 80% of the request, and nobody had chosen it. A larger window makes room for more of the same.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · A colleague says, "The window has a million tokens, so we can send all our documents." What is the fairest answer?</p>
+      <button class="qopt" type="button">A · That is right, because unused text does no harm</button>
+      <button class="qopt" type="button">B · That is wrong, because no model can read so much</button>
+      <button class="qopt" type="button">C · That is right, as long as the question comes first</button>
+      <button class="qopt" type="button">D · It may fit, but we pay each time, and similar pages can mislead it</button>
+      <p class="qwhy">Size is only one limit. You pay for every token in every request, and studies found less reliable results with long or misleading text. For one clear fact, a modern model may still do very well. Test it.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Requests keep no memory, and old text is billed again</span><span class="note">OpenAI documentation, conversation state, read December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">What counts, and what happens when it is too large</span><span class="note">Claude documentation, context windows, read December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Four characters for one token</span><span class="note">Google, Gemini documentation on tokens, read December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The goal of context engineering</span><span class="note">Anthropic, 29 September 2025, read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Long texts and similar texts</span><span class="note">Liu and others, 2023. Hong, Troynikov and Huber, Chroma, July 2025. Google, Gemini long context. All read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The size of each part</span><span class="note">Measured by us with the starter, December 2026. The day is constructed</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Skerrow Ferries and its stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 1 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Nothing stays</b><span>Every request starts from zero. Only the sent text counts.</span></div>
+      <div class="cheat-item"><b>Five parts</b><span>Instructions, documents, chat, tool replies, question.</span></div>
+      <div class="cheat-item"><b>Divide by four</b><span>Characters divided by four is about the number of tokens.</span></div>
+      <div class="cheat-item"><b>Find the largest part</b><span>Then ask who decided that it should be there.</span></div>
+      <div class="cheat-item"><b>Fits is not fine</b><span>You pay each time, and similar text can mislead.</span></div>
+      <div class="cheat-item"><b>First question</b><span>"Was it in the text that we sent?"</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>You know what is in the request. Session 2 gives every part a limit: what always stays, what comes when it is needed, and what goes.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 1 of 6 · learn-context-engineering-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a> &nbsp;·&nbsp; <a href="a2-give-every-part-a-budget.html">Next: Give every part a budget →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

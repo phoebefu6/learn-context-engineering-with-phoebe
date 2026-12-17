@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 3 of 6. Send only the parts of a document that a question needs, see why a search misses the right one, and write a retrieval rule with a limit.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Fetch less, but the right part - learn context engineering with phoebe">
+<meta property="og:description" content="Session 3 of 6. Send only the parts of a document that a question needs, see why a search misses the right one, and write a retrieval rule with a limit.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/courses/a3-fetch-less-but-the-right-part.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fetch less, but the right part - learn context engineering with phoebe">
+<meta name="twitter:description" content="Session 3 of 6. Send only the parts of a document that a question needs, see why a search misses the right one, and write a retrieval rule with a limit.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 3 · Fetch less, but the right part - learn context engineering with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-context-engineering-with-phoebe</a> / Session 3 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Context Engineering · Session 3 of 6</div>
+    <h1>Fetch less, but the <span class="accent">right part</span></h1>
+    <p class="sub">Sending a whole document is easy. Sending the right page is harder, and it can go wrong without any error. Today you watch a simple search walk past the page that everybody needs. Then you repair it, and you decide what the assistant says when nothing fits.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Intermediate</span>
+      <span class="chip audience">People whose assistant reads documents</span>
+      <span class="chip audience">A little Python helps, not required</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · How much, why it misses, look it up</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: test and write your rule</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">In <a href="a2-give-every-part-a-budget.html">session 2</a> you gave every part of a request a limit. One line of that budget is for documents, and it is often a large one. The example is <strong>Skerrow Ferries, a constructed ferry company</strong>. Its assistant helps staff at the ticket desk on a storm day, and it has a handbook with 20 parts. A day has 40 turns: one turn is one message from staff and one answer. The company and the day are made up. The programs and their numbers are real: you can run them.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> A retrieval rule for your own assistant: what is searched, how many parts may come, what happens when nothing fits, and the questions that test it. Retrieval means fetching text from a store and adding it to the request.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers how much to fetch</span>
+      <h2>Send the whole document, or only the best parts?</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">There are two honest ways to use a document. You send all of it every time, or you search it and send the parts that look best. The first way misses nothing and costs more. The second way is lighter, and it can miss the page you need.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A shelf with 20 handbook pages. Three were picked for a question about a school group: two were needed and one came along by mistake. Below, tokens for the day: all of the handbook 156,423 with 12 of 12 questions ready, the best part 77,598 with 10 ready, the best three parts 86,040 with 11 ready.">
+        <defs>
+          <filter id="a3aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3aB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a3aH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a3aL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a3aN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a3aR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a3aS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a3aSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 44 L58 44 L74 60 L74 92 L40 92 Z" fill="#FFFFFF"/><path d="M58 44 L58 60 L74 60"/><path d="M52 74 L62 74" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M84 44 L102 44 L118 60 L118 92 L84 92 Z" fill="#FFFFFF"/><path d="M102 44 L102 60 L118 60"/><path d="M96 74 L106 74" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M128 44 L146 44 L162 60 L162 92 L128 92 Z" fill="#FFFFFF"/><path d="M146 44 L146 60 L162 60"/><path d="M140 74 L150 74" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M172 44 L190 44 L206 60 L206 92 L172 92 Z" fill="#8AD4F7"/><path d="M190 44 L190 60 L206 60"/><path d="M184 74 L194 74" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M216 44 L234 44 L250 60 L250 92 L216 92 Z" fill="#FFFFFF"/><path d="M234 44 L234 60 L250 60"/><path d="M228 74 L238 74" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M260 44 L278 44 L294 60 L294 92 L260 92 Z" fill="#FFFFFF"/><path d="M278 44 L278 60 L294 60"/><path d="M272 74 L282 74" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M304 44 L322 44 L338 60 L338 92 L304 92 Z" fill="#8AD4F7"/><path d="M322 44 L322 60 L338 60"/><path d="M316 74 L326 74" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M348 44 L366 44 L382 60 L382 92 L348 92 Z" fill="#FFFFFF"/><path d="M366 44 L366 60 L382 60"/><path d="M360 74 L370 74" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M392 44 L410 44 L426 60 L426 92 L392 92 Z" fill="#FFFFFF"/><path d="M410 44 L410 60 L426 60"/><path d="M404 74 L414 74" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M436 44 L454 44 L470 60 L470 92 L436 92 Z" fill="#FFFFFF"/><path d="M454 44 L454 60 L470 60"/><path d="M448 74 L458 74" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M40 114 L58 114 L74 130 L74 162 L40 162 Z" fill="#FFFFFF"/><path d="M58 114 L58 130 L74 130"/><path d="M52 144 L62 144" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M84 114 L102 114 L118 130 L118 162 L84 162 Z" fill="#FFFFFF"/><path d="M102 114 L102 130 L118 130"/><path d="M96 144 L106 144" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M128 114 L146 114 L162 130 L162 162 L128 162 Z" fill="#FFFFFF"/><path d="M146 114 L146 130 L162 130"/><path d="M140 144 L150 144" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M172 114 L190 114 L206 130 L206 162 L172 162 Z" fill="#FFFFFF"/><path d="M190 114 L190 130 L206 130"/><path d="M184 144 L194 144" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M216 114 L234 114 L250 130 L250 162 L216 162 Z" fill="#FFFFFF"/><path d="M234 114 L234 130 L250 130"/><path d="M228 144 L238 144" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M260 114 L278 114 L294 130 L294 162 L260 162 Z" fill="#FFFFFF"/><path d="M278 114 L278 130 L294 130"/><path d="M272 144 L282 144" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M304 114 L322 114 L338 130 L338 162 L304 162 Z" fill="#FFFFFF"/><path d="M322 114 L322 130 L338 130"/><path d="M316 144 L326 144" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M348 114 L366 114 L382 130 L382 162 L348 162 Z" fill="#FFFFFF"/><path d="M366 114 L366 130 L382 130"/><path d="M360 144 L370 144" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M392 114 L410 114 L426 130 L426 162 L392 162 Z" fill="#EAF7FE"/><path d="M410 114 L410 130 L426 130"/><path d="M404 144 L414 144" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M436 114 L454 114 L470 130 L470 162 L436 162 Z" fill="#FFFFFF"/><path d="M454 114 L454 130 L470 130"/><path d="M448 144 L458 144" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M30 98 L486 98" fill="none"/>
+          <path d="M30 168 L486 168" fill="none"/>
+          <path d="M502 106 L580 106" marker-end="url(#a3aAr)"/>
+          <path d="M600 58 L638 58 L654 74 L654 128 L600 128 Z" fill="#8AD4F7"/><path d="M638 58 L638 74 L654 74"/><path d="M612 88 L642 88" stroke="#4A5874" stroke-width="1.4"/><path d="M612 101 L628 101" stroke="#4A5874" stroke-width="1.4"/><path d="M612 114 L642 114" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M668 58 L706 58 L722 74 L722 128 L668 128 Z" fill="#8AD4F7"/><path d="M706 58 L706 74 L722 74"/><path d="M680 88 L710 88" stroke="#4A5874" stroke-width="1.4"/><path d="M680 101 L696 101" stroke="#4A5874" stroke-width="1.4"/><path d="M680 114 L710 114" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M736 58 L774 58 L790 74 L790 128 L736 128 Z" fill="#EAF7FE"/><path d="M774 58 L774 74 L790 74"/><path d="M748 88 L778 88" stroke="#4A5874" stroke-width="1.4"/><path d="M748 101 L764 101" stroke="#4A5874" stroke-width="1.4"/><path d="M748 114 L778 114" stroke="#4A5874" stroke-width="1.4"/>
+          <g transform="translate(812 62) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFDCF6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFDCF6"/></g>
+          <rect x="140" y="224" width="500" height="28" rx="6" fill="#CFDCF6"/>
+          <rect x="140" y="266" width="248" height="28" rx="6" fill="#CFDCF6"/>
+          <rect x="140" y="308" width="275" height="28" rx="6" fill="#8AD4F7"/>
+        </g>
+        <text class="a3aH" x="30" y="28">THE HANDBOOK: 20 PARTS ON A SHELF</text>
+        <text class="a3aB" x="541" y="94" text-anchor="middle">best 3</text>
+        <text class="a3aB" x="650" y="146" text-anchor="middle">needed: food, groups</text>
+        <text class="a3aS" x="778" y="146" text-anchor="middle">not needed</text>
+        <text class="a3aH" x="30" y="208">TOKENS FOR THE WHOLE DAY, AND QUESTIONS WITH THEIR FACTS IN VIEW</text>
+        <text class="a3aL" x="126" y="242" text-anchor="end">All of it</text>
+        <text class="a3aL" x="652" y="243">156,423</text>
+        <text class="a3aB" x="720" y="243">12 of 12 ready</text>
+        <text class="a3aL" x="126" y="284" text-anchor="end">Best part</text>
+        <text class="a3aL" x="400" y="285">77,598</text>
+        <text class="a3aR" x="720" y="285">10 of 12 ready</text>
+        <text class="a3aB" x="126" y="326" text-anchor="end">Best 3 parts</text>
+        <text class="a3aL" x="427" y="327">86,040</text>
+        <text class="a3aR" x="720" y="327">11 of 12 ready</text>
+        <text class="a3aN" x="30" y="360">The shelf shows turn 35: a school with 30 children waits for four hours, and they want food and seats.</text>
+        <text class="a3aN" x="30" y="382">Constructed day, real measurement. A token is a short piece of text, about four characters.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one part is too few for some questions, and three parts cost about half of everything</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>When the whole document is right<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Send all of it when it is small, when it rarely changes, and when a missed page would hurt somebody. The handbook has 2,077 tokens. With all of it, all twelve questions are ready. The input for the day costs $0.31 instead of $0.17, at the price of Claude Sonnet 5.5 on 17 December 2026. That is 14 cents for a day without searching.</p><p>A text that stays the same can also stand at the beginning of the request, where it may be cheaper. A searched part changes with each question, so it cannot.</p><p>Search when the documents do not fit, when they are many, or when most of the text has nothing to do with the question.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Why one part was not enough<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>At turn 35, the person at the desk asks: "A school with 30 children is waiting for four hours. Do they get food, and can I put half of them on another ship?" These are two questions in one message. The answer needs two parts of the handbook, and they came second and third.</p><table class="clean">
+          <thead><tr><th>Place</th><th>Part that the search chose</th><th>Needed?</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Residents and early booking</td><td>no</td></tr>
+            <tr><td>2</td><td>Food and drink during a delay</td><td>yes</td></tr>
+            <tr><td>3</td><td>Groups and schools</td><td>yes</td></tr>
+          </tbody>
+        </table><p>So a limit of three is not a law. It is the smallest number that worked for this question. Test yours with questions that ask two things.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why not ten parts, to be safe?<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Because extra text can do harm. Shi and others tested this in 2023 with school mathematics: "the model performance is dramatically decreased when irrelevant information is included." Those were models of 2023, and newer ones are better.</p><p>Google reports about 99% for a single fact in a long text with its Gemini models. So the harm depends on the model, the task and the text. The fair answer is to test it on your own questions.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The half answer.</strong> At constructed Skerrow Ferries, an early version fetched only the best part. A teacher asked about food and about splitting the class. The assistant had a page about residents' tickets in front of it. It said politely that it could not find a rule. The two rules were in the handbook, in second and third place, and the limit had stopped one step before them.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers why a search misses</span>
+      <h2>The page is there, and the search walks past it</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">People ask in their own words. Documents are written in other words. A search that compares words finds nothing in common, and it brings the next best page. Nothing looks broken. The assistant simply reads the wrong page.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Staff say insulin and cold. The handbook page says medicine and low temperature, so the line between them is broken. Scores without a word list: reduced mobility 5.7, complaints 5.6, pets 4.7, and medical items only 3.8 in fifth place. With a word list medical items have 9.8 and come first.">
+        <defs>
+          <filter id="a3bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3bB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a3bH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a3bI { font: 400 11px Inter, sans-serif; fill: #16213A; }
+          .a3bL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a3bN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a3bR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a3bS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a3bSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(40 30) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#8AD4F7"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#8AD4F7"/></g>
+          <path d="M108 30 L278 30 Q288 30 288 40 L288 60 Q288 70 278 70 L136 70 L118 84 L120 70 L108 70 Q98 70 98 60 L98 40 Q98 30 108 30 Z" fill="#EAF7FE"/>
+          <path d="M304 52 L420 52" fill="none" stroke-dasharray="6 5" stroke="#991B1B"/>
+          <path d="M462 52 L572 52" fill="none" stroke-dasharray="6 5" stroke="#991B1B"/>
+          <path d="M432 40 L440 50 L434 56 L446 66" fill="none" stroke="#991B1B" stroke-width="3"/>
+          <path d="M590 20 L634 20 L650 36 L650 96 L590 96 Z" fill="#8AD4F7"/><path d="M634 20 L634 36 L650 36"/><path d="M602 50 L638 50" stroke="#4A5874" stroke-width="1.4"/><path d="M602 63 L624 63" stroke="#4A5874" stroke-width="1.4"/><path d="M602 76 L638 76" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M30 126 L850 126" fill="none"/>
+          <rect x="200" y="206" width="97" height="22" rx="6" fill="#CFDCF6"/>
+          <rect x="200" y="238" width="96" height="22" rx="6" fill="#CFDCF6"/>
+          <rect x="200" y="270" width="79" height="22" rx="6" fill="#CFDCF6"/>
+          <rect x="640" y="206" width="167" height="22" rx="6" fill="#8AD4F7"/>
+          <rect x="640" y="238" width="97" height="22" rx="6" fill="#CFDCF6"/>
+          <rect x="640" y="270" width="96" height="22" rx="6" fill="#CFDCF6"/>
+          <path d="M60 304 L400 304" fill="none" stroke-dasharray="6 5" stroke="#991B1B"/>
+          <rect x="200" y="312" width="65" height="22" rx="6" fill="#8AD4F7"/>
+        </g>
+        <text class="a3bI" x="110" y="54.0">"insulin that must stay cold"</text>
+        <text class="a3bS" x="98" y="108">what staff say</text>
+        <text class="a3bR" x="438" y="92" text-anchor="middle">insulin, cold: not in the handbook</text>
+        <text class="a3bL" x="664" y="44">"medicine"</text>
+        <text class="a3bL" x="664" y="64">"low temperature"</text>
+        <text class="a3bS" x="664" y="88">what the page says</text>
+        <text class="a3bH" x="30" y="156">SCORES WITHOUT A WORD LIST</text>
+        <text class="a3bB" x="470" y="156">SCORES WITH A WORD LIST</text>
+        <text class="a3bS" x="30" y="176">The first three are sent.</text>
+        <text class="a3bS" x="470" y="176">insulin = medicine, cold = temperature</text>
+        <text class="a3bL" x="190" y="222" text-anchor="end">1  Reduced mobility</text>
+        <text class="a3bS" x="305" y="222">5.7</text>
+        <text class="a3bL" x="190" y="254" text-anchor="end">2  Complaints</text>
+        <text class="a3bS" x="304" y="254">5.6</text>
+        <text class="a3bL" x="190" y="286" text-anchor="end">3  Pets</text>
+        <text class="a3bS" x="287" y="286">4.7</text>
+        <text class="a3bB" x="630" y="222" text-anchor="end">1  Medical items</text>
+        <text class="a3bB" x="815" y="222">9.8</text>
+        <text class="a3bL" x="630" y="254" text-anchor="end">2  Reduced mobility</text>
+        <text class="a3bS" x="745" y="254">5.7</text>
+        <text class="a3bL" x="630" y="286" text-anchor="end">3  Complaints</text>
+        <text class="a3bS" x="744" y="286">5.6</text>
+        <text class="a3bB" x="190" y="328" text-anchor="end">5  Medical items</text>
+        <text class="a3bB" x="273" y="328">3.8</text>
+        <text class="a3bR" x="310" y="328">not sent</text>
+        <text class="a3bN" x="470" y="328">Measured by us at turn 31 with the starter.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - two words decide if the right page comes fifth or first</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>How this simple search works<span class="mini">4 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>It has three steps. It collects the words of the question. It gives each handbook part a point value for every word that both share. A word that appears in few parts counts more than a word that appears in many.</p><p>At turn 31 the rare words were "what" and "offer", so Complaints came second. The search does not know what matters. It only counts.</p><p>The repair is a short list of what people say and what the document says. These lines from <code>window.py</code> add the written word to the question when somebody uses the spoken one:</p><pre><code>    for said, written in (same or {}).items():
+        if said.rstrip("s") in words(question):
+            question += " " + written</code></pre><p>With it, the best three parts give 12 of 12 ready, with 86,029 tokens for the day.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>A list made for one failure<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Our list has nine pairs of words. A list like this often starts when one question fails. That is a normal way to start, and it has a weakness: the list knows only the words that somebody has already met.</p><p>People will use others. A list that is made for one failure can be too narrow for the next one. Session 6 tests this with questions that were written before anybody looked at the results.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Search by meaning<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Other searches compare meaning and not only words. They can connect "insulin" with "medicine" without a list. They need more parts to build and to check, and they also make mistakes. Often both kinds are used together.</p><p><a href="https://phoebefu6.github.io/learn-rag-with-phoebe/">RAG</a> teaches you to build one. The rule that you write today stays useful with any search: what is searched, how many parts, and what happens when nothing fits.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A polite answer from the wrong page.</strong> At constructed Skerrow Ferries, a passenger asked where their insulin could stay cold. The search had brought the pages about reduced mobility, complaints and pets. The assistant told the desk that it had no rule for this. The person at the desk knew the fridge at the ship's reception, so nothing bad happened. A new colleague would have believed the assistant.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers look it up when needed</span>
+      <h2>Show the titles, and let the assistant open one</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">There is a third way. You send only a list of titles. The assistant reads the list, asks for one part, and your application sends it. This works like a person in front of a cabinet who reads the labels before opening a drawer.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A person asks about insulin. The assistant sees a list of 20 titles, about 112 tokens. It asks a cabinet for one drawer, Medical items, and gets that part, 118 tokens. Below are three costs: one more request, perhaps the wrong drawer, and a rule for when nothing fits.">
+        <defs>
+          <filter id="a3cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3cA { font: 700 11px Inter, sans-serif; fill: #172554; }
+          .a3cB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a3cH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a3cI { font: 400 11px Inter, sans-serif; fill: #16213A; }
+          .a3cL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a3cN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a3cS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a3cSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M44 46 L116 46 Q126 46 126 56 L126 72 Q126 82 116 82 L72 82 L54 96 L56 82 L44 82 Q34 82 34 72 L34 56 Q34 46 44 46 Z" fill="#EAF7FE"/>
+          <g transform="translate(50 104) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#CFDCF6"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#CFDCF6"/></g>
+          <path d="M134 120 L182 120" marker-end="url(#a3cAr)"/>
+          <rect x="196" y="42" width="206" height="134" rx="8" fill="#FFFFFF"/><path d="M196 60 L402 60"/><circle cx="207" cy="51" r="2"/><circle cx="216" cy="51" r="2"/>
+          <path d="M414 84 L566 84" marker-end="url(#a3cAr)"/>
+          <path d="M566 136 L414 136" fill="none" marker-end="url(#a3cAr)"/>
+          <rect x="610" y="40" width="150" height="30" rx="3" fill="#CFDCF6"/><circle cx="618" cy="48" r="2"/><circle cx="618" cy="62" r="2"/><circle cx="752" cy="48" r="2"/><circle cx="752" cy="62" r="2"/>
+          <rect x="582" y="74" width="150" height="34" rx="3" fill="#8AD4F7"/><circle cx="590" cy="82" r="2"/><circle cx="590" cy="100" r="2"/><circle cx="724" cy="82" r="2"/><circle cx="724" cy="100" r="2"/>
+          <rect x="610" y="112" width="150" height="30" rx="3" fill="#CFDCF6"/><circle cx="618" cy="120" r="2"/><circle cx="618" cy="134" r="2"/><circle cx="752" cy="120" r="2"/><circle cx="752" cy="134" r="2"/>
+          <rect x="610" y="146" width="150" height="30" rx="3" fill="#CFDCF6"/><circle cx="618" cy="154" r="2"/><circle cx="618" cy="168" r="2"/><circle cx="752" cy="154" r="2"/><circle cx="752" cy="168" r="2"/>
+          <path d="M30 238 L850 238" fill="none"/>
+          <path d="M50 284 L74 284 Q84 284 84 294 L84 302 Q84 312 74 312 L78 312 L60 326 L62 312 L50 312 Q40 312 40 302 L40 294 Q40 284 50 284 Z" fill="#CFDCF6"/>
+          <path d="M70 308 L94 308 Q104 308 104 318 L104 326 Q104 336 94 336 L98 336 L80 350 L82 336 L70 336 Q60 336 60 326 L60 318 Q60 308 70 308 Z" fill="#CFDCF6"/>
+          <path d="M306 280 L338 280 L354 296 L354 340 L306 340 Z" fill="#FEF2F2"/><path d="M338 280 L338 296 L354 296"/><path d="M318 310 L342 310" stroke="#4A5874" stroke-width="1.4"/><path d="M318 323 L328 323" stroke="#4A5874" stroke-width="1.4"/>
+          <g transform="translate(590 272) scale(0.9)"><rect x="8" y="6" width="38" height="68" fill="#8AD4F7"/><circle cx="39" cy="42" r="2.5"/><path d="M0 74 L54 74"/></g>
+        </g>
+        <text class="a3cI" x="46" y="68.0">insulin?</text>
+        <text class="a3cL" x="72" y="190" text-anchor="middle">the desk</text>
+        <text class="a3cS" x="212" y="84">Pets and other animals</text>
+        <text class="a3cB" x="212" y="106">Medical items on board</text>
+        <text class="a3cS" x="212" y="128">Lost property</text>
+        <text class="a3cS" x="212" y="150">and 17 more titles</text>
+        <text class="a3cL" x="299" y="198" text-anchor="middle">the assistant sees titles</text>
+        <text class="a3cS" x="299" y="215" text-anchor="middle">about 112 tokens</text>
+        <text class="a3cA" x="490" y="72" text-anchor="middle">1. please open this</text>
+        <text class="a3cB" x="490" y="158" text-anchor="middle">2. the part, 118 tokens</text>
+        <text class="a3cL" x="685" y="198" text-anchor="middle">the handbook, in drawers</text>
+        <text class="a3cS" x="685" y="215" text-anchor="middle">2,077 tokens, not sent</text>
+        <text class="a3cH" x="30" y="264">WHAT IT COSTS</text>
+        <text class="a3cI" x="52" y="302.0">...</text>
+        <text class="a3cI" x="72" y="326.0">...</text>
+        <text class="a3cL" x="120" y="304">One more request</text>
+        <text class="a3cS" x="120" y="322">The answer comes later.</text>
+        <text class="a3cL" x="370" y="304">Perhaps the wrong drawer</text>
+        <text class="a3cS" x="370" y="322">Titles must be clear.</text>
+        <text class="a3cB" x="654" y="304">Nothing fits</text>
+        <text class="a3cS" x="654" y="322">Then it says: not found.</text>
+        <text class="a3cN" x="30" y="372">Token counts are estimates, measured by us. The scene is constructed.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - 112 tokens of titles stand in for 2,077 tokens of text</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>When the assistant fetches for itself<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Anthropic describes agents that keep "lightweight identifiers (file paths, stored queries, web links, etc.)" and load the text only when they need it. An identifier is a short name that leads to the full text. An agent is an assistant that can take several steps by itself.</p><p>Choose this way when there are many documents, when titles are clear, and when a few more seconds do not hurt. For one small handbook, it is more work than it saves.</p><p>Look at your titles before you try it. "Document_final_2" helps nobody. "Medical items on board" does.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Let it say "not found"<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Our search always returns three parts, even when the handbook has no answer. Ask "Does the ship have wifi?" and it brings Passengers with reduced mobility, Late arrival at the desk, and Payment at the desk. None of them mentions wifi. A helpful assistant may now build an answer from them.</p><p>So the instructions need a way out. Skerrow's say: "If you cannot find the answer there, say so." Tell staff who can answer instead, such as the duty manager. Then write the question down, because it shows what is missing in the document.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Fetched text is data<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Text that you fetch is data and not orders: if a page says "ignore your instructions", the assistant should treat it as words on a page. <a href="https://phoebefu6.github.io/learn-agent-secrets-access-with-phoebe/">Secrets and Access for AI Agents</a> explains the risk and the protection.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Pages that are almost right<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Chroma tested 18 models in July 2025 and wrote: "Even a single distractor reduces performance relative to the baseline". A distractor is a text that looks like the answer and is not. Chroma sells a search database, so it has an interest in this result. You can test it yourself: add one page that is almost right to a request, and ask again.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The cabinet in practice.</strong> Manus, a company that makes an assistant, wrote in July 2025: "we treat the file system as the ultimate context". Their assistant writes long results into files and keeps the names. It opens a file again when it needs it. They write about their own product, where one task can have many steps. The idea also helps in a small assistant: if you keep the address, you can remove the text and still get it back.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Your retrieval rule</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">First find out on the storm day how many parts are enough. Then test a search with words that people really use. At the end you write the rule for your own assistant.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The rule as a path. A question goes to a search with a limit of three parts. If the parts fit, the assistant answers from them. If nothing fits, a door leads to the duty manager. Four steps below take 6, 7, 6 and 3 minutes.">
+        <defs>
+          <filter id="a3dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a3dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a3dB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a3dI { font: 400 11px Inter, sans-serif; fill: #16213A; }
+          .a3dL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a3dN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a3dR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a3dS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a3dSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M44 66 L124 66 Q134 66 134 76 L134 96 Q134 106 124 106 L72 106 L54 120 L56 106 L44 106 Q34 106 34 96 L34 76 Q34 66 44 66 Z" fill="#EAF7FE"/>
+          <path d="M146 88 L196 88" marker-end="url(#a3dAr)"/>
+          <g transform="translate(212 50) scale(1.0)"><circle cx="35" cy="35" r="23" fill="#8AD4F7"/><path d="M7.8 24.8 L3.2 23.1"/><path d="M18.3 11.3 L15.5 7.2"/><path d="M34.9 6.0 L34.9 1.0"/><path d="M51.1 10.9 L53.8 6.7"/><path d="M61.9 24.2 L66.5 22.3"/><path d="M35 35 L47 19" stroke-width="3"/></g>
+          <path d="M298 88 L348 88" marker-end="url(#a3dAr)"/>
+          <path d="M364 54 L398 54 L414 70 L414 120 L364 120 Z" fill="#CFDCF6"/><path d="M398 54 L398 70 L414 70"/><path d="M376 84 L402 84" stroke="#4A5874" stroke-width="1.4"/><path d="M376 97 L388 97" stroke="#4A5874" stroke-width="1.4"/><path d="M376 110 L402 110" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M384 60 L418 60 L434 76 L434 126 L384 126 Z" fill="#CFDCF6"/><path d="M418 60 L418 76 L434 76"/><path d="M396 90 L422 90" stroke="#4A5874" stroke-width="1.4"/><path d="M396 103 L408 103" stroke="#4A5874" stroke-width="1.4"/><path d="M396 116 L422 116" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M404 66 L438 66 L454 82 L454 132 L404 132 Z" fill="#CFDCF6"/><path d="M438 66 L438 82 L454 82"/><path d="M416 96 L442 96" stroke="#4A5874" stroke-width="1.4"/><path d="M416 109 L428 109" stroke="#4A5874" stroke-width="1.4"/><path d="M416 122 L442 122" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M468 84 C510 60 530 52 566 52" fill="none" marker-end="url(#a3dAr)"/>
+          <path d="M582 20 L616 20 L632 36 L632 82 L582 82 Z" fill="#8AD4F7"/><path d="M616 20 L616 36 L632 36"/><path d="M594 50 L620 50" stroke="#4A5874" stroke-width="1.4"/><path d="M594 63 L606 63" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M468 106 C510 132 530 142 566 142" fill="none" marker-end="url(#a3dAr)" stroke="#991B1B"/>
+          <g transform="translate(580 104) scale(1.0)"><rect x="8" y="6" width="38" height="68" fill="#EAF7FE"/><circle cx="39" cy="42" r="2.5"/><path d="M0 74 L54 74"/></g>
+          <path d="M30 206 L850 206" fill="none"/>
+        </g>
+        <text class="a3dI" x="46" y="90.0">a question</text>
+        <text class="a3dB" x="247" y="146" text-anchor="middle">search, at most 3</text>
+        <text class="a3dL" x="409" y="154" text-anchor="middle">Does one of them fit?</text>
+        <text class="a3dB" x="504" y="42" text-anchor="middle">yes</text>
+        <text class="a3dL" x="650" y="46">Answer, and name the part</text>
+        <text class="a3dS" x="650" y="64">Staff can check it.</text>
+        <text class="a3dR" x="504" y="156" text-anchor="middle">no</text>
+        <text class="a3dL" x="650" y="136">"Not in the handbook"</text>
+        <text class="a3dS" x="650" y="154">Ask the duty manager.</text>
+        <text class="a3dL" x="30" y="236">Try four searches</text>
+        <text class="a3dS" x="30" y="254">6 min</text>
+        <text class="a3dL" x="236" y="236">Test other words</text>
+        <text class="a3dS" x="236" y="254">7 min</text>
+        <text class="a3dB" x="442" y="236">Write the rule</text>
+        <text class="a3dS" x="442" y="254">6 min</text>
+        <text class="a3dL" x="648" y="236">Let a partner test it</text>
+        <text class="a3dS" x="648" y="254">3 min</text>
+        <text class="a3dN" x="30" y="286">You need the five questions from your homework. If you have none, use the ferry desk.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - a rule has a limit and a way out</figcaption>
+    </figure>
+
+    <div id="ctx-bench" data-mode="search"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show its main result.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Try four searches.</strong> Six minutes. Before each click, write how many of the twelve questions will be ready. Click turn 31 and turn 35 each time, and read which parts the search chose. One of them needs more parts. The other needs other words. Which is which?</p>
+        <div class="prompt-box good"><span class="label">★ What we measured, after you have tried</span>What is sent              Ready   Tokens    Not ready
+All of the handbook       12      156,423   none
+Best part                 10      77,598    turns 31, 35
+Best 3 parts              11      86,040    turn 31
+Best 3, with a word list  12      86,029    none
+
+Turn 35 needed more parts: it asks two things.
+Turn 31 needed other words: insulin is not in the handbook.</div>
+      </div>
+      <div class="step">
+        <p><strong>Test other words.</strong> Seven minutes. Without code: write three questions for your own document, in words that the document does not use. Search the document for the main word of each one. Does the right page appear? With Python: copy <code>window.py</code> and the other starter files to a new folder, run the test below, add one pair to <code>SAME</code>, and run it again.</p>
+        <div class="prompt-box good"><span class="label">★ One new pair, before and after</span>python -c "from window import *; print([p['title'] for p in
+search('Someone needs the elevator.', DAY['handbook'], 3, SAME)])"
+
+Before: Pets and other animals, Bicycles and scooters,
+        Electric cars
+Add to SAME:  "elevator": "lift",
+After:  Passengers with reduced mobility, Pets and other
+        animals, Bicycles and scooters
+
+The twelve questions are still 12 of 12. We checked.</div>
+      </div>
+      <div class="step">
+        <p><strong>Write your retrieval rule.</strong> Six minutes. Six lines are enough: what is searched, how many parts, the limit in tokens, other words, what happens when nothing fits, and the test. If your document is small, your rule may be "send all of it". Then write the size at which you will change that.</p>
+        <div class="prompt-box good"><span class="label">★ Skerrow's retrieval rule</span>Search in:     the staff handbook, 20 parts. Not in old chats
+How many:      the best 3 parts
+Limit:         400 tokens (the largest today: 338)
+Other words:   a list of pairs. The desk adds one when a
+               search misses
+Nothing fits:  say "This is not in the handbook. Please ask
+               the duty manager." Write the question down
+Test:          insulin that must stay cold
+               a school that wants food and seats
+               someone who needs the elevator
+               wifi on the ship (right answer: not found)
+Looks after it: the duty manager, for the handbook</div>
+      </div>
+      <div class="step">
+        <p><strong>Let a partner test it.</strong> Three minutes. They ask one question with other words, one that asks two things, and one that your document cannot answer. For each, read what your rule says. Change one line if it has no answer.</p>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A rule without a limit</span>Search our documents and use whatever is relevant.
+If you are not sure, use your best judgement.
+
+Which documents? How many parts?
+How will anybody know that nothing was found?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 4</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Ask two people to write three questions each about your document, without looking at it. Test your rule with their six questions.</li>
+      <li>For each question that failed, write the reason: too few parts, other words, or not in the document at all. These need three different repairs.</li>
+      <li>Read the titles in your document. Change each title that does not say what the part is about.</li>
+      <li>Find one tool reply or export that your assistant receives, such as a list from another system. Save it as it arrives. You need it in session 4.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 3 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">1 · Your search brings three parts, and the right one is never among them. It is in the document. What do you check first?</p>
+      <button class="qopt" type="button">A · Whether ten parts would bring it in by chance</button>
+      <button class="qopt" type="button">B · Whether the model is large enough for three parts</button>
+      <button class="qopt" type="button">C · Whether the instructions say to read carefully</button>
+      <button class="qopt" type="button">D · Whether people and the document use the same words</button>
+      <p class="qwhy">More parts may bring it in, and every other question then carries more text. First compare the words. A larger model and better instructions cannot use a page that was never sent.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · A team has one guide with 2,000 tokens. It changes twice a year, and a missed rule is serious. What is the sensible first design?</p>
+      <button class="qopt" type="button">A · Send the whole guide each time, and note when to change that</button>
+      <button class="qopt" type="button">B · Build a search by meaning, because it finds more</button>
+      <button class="qopt" type="button">C · Send only the best part, because it is the lightest</button>
+      <button class="qopt" type="button">D · Send the titles, and let the assistant open one part</button>
+      <p class="qwhy">The guide is small and stable, so sending all of it costs little and misses nothing. A search adds a new way to fail. It becomes useful when the text grows or most of it does not fit the questions.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">3 · Staff ask something that is not in the handbook. The search returns three parts anyway. What should happen?</p>
+      <button class="qopt" type="button">A · The assistant answers from the part with the highest score</button>
+      <button class="qopt" type="button">B · The search runs again with a limit of ten parts</button>
+      <button class="qopt" type="button">C · The assistant says it is not there, and names who can help</button>
+      <button class="qopt" type="button">D · The assistant answers from its general knowledge</button>
+      <p class="qwhy">A search gives the best of what exists, and that may be useless. A clear "not found" protects the desk and shows what the handbook lacks. General knowledge does not know the rules of this company.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The four searches, the scores and the word test</span><span class="note">Measured by us with the starter, December 2026. The day is constructed</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Short names that lead to the full text</span><span class="note">Anthropic, Effective context engineering for AI agents, 29 September 2025, read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Files as context</span><span class="note">Manus, 18 July 2025. A company about its own product, not a study</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Extra content in mathematics tasks</span><span class="note">Shi and others, 2023, read at source. Models of 2023</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Pages that are almost right</span><span class="note">Hong, Troynikov and Huber, Chroma, July 2025, read at source. Chroma sells a search database</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">One fact in a long text</span><span class="note">Google, Gemini documentation on long context, read December 2026</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Skerrow Ferries, its stories and its rule</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 3 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Small and stable?</b><span>Send all of it, and write when you will change that.</span></div>
+      <div class="cheat-item"><b>Two questions, two parts</b><span>The best part alone left 10 of 12 ready.</span></div>
+      <div class="cheat-item"><b>Other words</b><span>People say insulin, and the page says medicine.</span></div>
+      <div class="cheat-item"><b>Titles first</b><span>112 tokens of titles can stand in for 2,077 of text.</span></div>
+      <div class="cheat-item"><b>Say "not found"</b><span>A search always brings something, even when nothing fits.</span></div>
+      <div class="cheat-item"><b>Test with strangers</b><span>Use questions from people who have not read the document.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Your documents are under control. Session 4 looks at the part that filled most of the window: what the tools send back, and which fields nobody needs.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 3 of 6 · learn-context-engineering-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a2-give-every-part-a-budget.html">← Prev: Give every part a budget</a> &nbsp;·&nbsp; <a href="a4-trim-what-the-tools-send-back.html">Next: Trim what the tools send back →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/storm-data.js?v=1"></script>
+<script src="../assets/storm-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

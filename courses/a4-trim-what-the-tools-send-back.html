@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. Cut a tool reply down to the fields that your questions need, test that no answer was lost, and take old replies out in time.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Trim what the tools send back - learn context engineering with phoebe">
+<meta property="og:description" content="Session 4 of 6. Cut a tool reply down to the fields that your questions need, test that no answer was lost, and take old replies out in time.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/courses/a4-trim-what-the-tools-send-back.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trim what the tools send back - learn context engineering with phoebe">
+<meta name="twitter:description" content="Session 4 of 6. Cut a tool reply down to the fields that your questions need, test that no answer was lost, and take old replies out in time.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-context-engineering-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · Trim what the tools send back - learn context engineering with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-context-engineering-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Context Engineering · Session 4 of 6</div>
+    <h1>Trim what the <span class="accent">tools send back</span></h1>
+    <p class="sub">When an assistant looks something up, another system answers, and it answers with everything it has. In session 1 those replies were 80% of one request. Today you cut them. You also write a small test first, because a cut that goes too far gives no error.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Intermediate</span>
+      <span class="chip audience">People whose assistant looks things up</span>
+      <span class="chip audience">A little Python helps, with a no-code way</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1.6">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Which fields, which test, which old replies</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: trim one tool reply</span>
+      <span class="a4" style="flex:1.6">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where this session sits</h2>
+    </div>
+    <p class="lede">Session 3 gave your search a limit. Now the same care goes to the tools. A tool is a program that the assistant may ask for something, and its answer is called a tool reply. The example is <strong>Skerrow Ferries, a constructed ferry company</strong>, on its storm day. One turn is one message from staff and one answer. Sizes are in tokens, short pieces of text of about four characters. The company is made up. The programs and their numbers are real, and you can run them.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">🔍 Every diagram zooms</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with.</strong> A trimming function for one of your own tools, with a test. The test is a list of questions that people really ask, and it tells you which ones your cut would break. Without code, you leave with the same thing as a table that a colleague can build.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers what a tool sends</span>
+      <h2>Seventeen fields, and eleven are for the desk</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A field is one named value, such as the time of departure. The sailing list has 17 fields for each of 22 sailings. That is 2,163 tokens for one look at the timetable. Six of the fields help other people, and nobody at the ticket desk ever asks about them.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One sailing record, SK121, drawn as a strip of 17 cells. Scissors cut it after the eleventh. The eleven cells on the left, such as status running and max height 315, go to the desk. The six on the right, such as crew code and fuel plan, stay in the harbour system. For 22 sailings the list falls from 2,163 to 1,193 tokens.">
+        <defs>
+          <filter id="a4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4aA { font: 700 11px Inter, sans-serif; fill: #172554; }
+          .a4aB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a4aH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a4aL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a4aS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a4aSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="64" width="40" height="36" rx="6" fill="#8AD4F7"/>
+          <rect x="74" y="64" width="40" height="36" rx="6" fill="#8AD4F7"/>
+          <rect x="118" y="64" width="40" height="36" rx="6" fill="#8AD4F7"/>
+          <rect x="162" y="64" width="40" height="36" rx="6" fill="#8AD4F7"/>
+          <rect x="206" y="64" width="40" height="36" rx="6" fill="#8AD4F7"/>
+          <rect x="250" y="64" width="40" height="36" rx="6" fill="#8AD4F7"/>
+          <rect x="294" y="64" width="40" height="36" rx="6" fill="#8AD4F7"/>
+          <rect x="338" y="64" width="40" height="36" rx="6" fill="#8AD4F7"/>
+          <rect x="382" y="64" width="40" height="36" rx="6" fill="#8AD4F7"/>
+          <rect x="426" y="64" width="40" height="36" rx="6" fill="#8AD4F7"/>
+          <rect x="470" y="64" width="40" height="36" rx="6" fill="#8AD4F7"/>
+          <g transform="translate(524 22) scale(1.0)"><circle cx="8" cy="10" r="8" fill="#FFFFFF"/><circle cx="32" cy="10" r="8" fill="#FFFFFF"/><path d="M12 17 L27 92 M28 17 L13 92" stroke-width="3"/><circle cx="20" cy="54" r="2.5"/></g>
+          <rect x="576" y="64" width="40" height="36" rx="6" fill="#FFFFFF"/>
+          <rect x="620" y="64" width="40" height="36" rx="6" fill="#FFFFFF"/>
+          <rect x="664" y="64" width="40" height="36" rx="6" fill="#FFFFFF"/>
+          <rect x="708" y="64" width="40" height="36" rx="6" fill="#FFFFFF"/>
+          <rect x="752" y="64" width="40" height="36" rx="6" fill="#FFFFFF"/>
+          <rect x="796" y="64" width="40" height="36" rx="6" fill="#FFFFFF"/>
+          <path d="M30 272 L850 272" fill="none"/>
+          <rect x="134" y="314" width="432" height="26" rx="6" fill="#CFDCF6"/>
+          <rect x="134" y="350" width="238" height="26" rx="6" fill="#8AD4F7"/>
+          <g transform="translate(730 310) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#EAF7FE"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#EAF7FE"/></g>
+        </g>
+        <text class="a4aH" x="30" y="28">SAILING SK121, AS THE TOOL SENDS IT</text>
+        <text class="a4aB" x="30" y="132">11 fields that staff ask about</text>
+        <text class="a4aA" x="576" y="132">6 fields for other people</text>
+        <text class="a4aL" x="30" y="158">sailing: SK121</text>
+        <text class="a4aL" x="30" y="178">status: running</text>
+        <text class="a4aL" x="30" y="198">from: Northhaven</text>
+        <text class="a4aL" x="30" y="218">to: Morrick</text>
+        <text class="a4aL" x="198" y="158">date: 2026-11-13</text>
+        <text class="a4aL" x="198" y="178">departs: 08:40</text>
+        <text class="a4aL" x="198" y="198">ship: Fulmar</text>
+        <text class="a4aL" x="198" y="218">lift: true</text>
+        <text class="a4aL" x="366" y="158">max_height_cm: 315</text>
+        <text class="a4aL" x="366" y="178">free_car_places: 1</text>
+        <text class="a4aL" x="366" y="198">free_seats: 88</text>
+        <text class="a4aS" x="576" y="158">crew_code: CR-922</text>
+        <text class="a4aS" x="576" y="176">tide_table_ref: TT-2026-11-1734</text>
+        <text class="a4aS" x="576" y="194">fuel_plan: FP-82723</text>
+        <text class="a4aS" x="576" y="212">berth: M1</text>
+        <text class="a4aS" x="576" y="230">last_updated_by: ops-sync</text>
+        <text class="a4aS" x="576" y="248">record_uuid: a3dddae7b14c4046-9cbda729</text>
+        <text class="a4aH" x="30" y="300">THE WHOLE LIST, 22 SAILINGS</text>
+        <text class="a4aL" x="120" y="331" text-anchor="end">All 17 fields</text>
+        <text class="a4aL" x="578" y="332">2,163 tokens</text>
+        <text class="a4aB" x="120" y="367" text-anchor="end">11 fields</text>
+        <text class="a4aB" x="384" y="368">1,193 tokens</text>
+        <text class="a4aS" x="752" y="392" text-anchor="middle">asks, reads, answers</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one sailing, cut once: eleven fields go to the desk and six stay behind</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>One record, read field by field<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>This is a real entry from the starter: sailing SK121 in the list of turn 9. Read it as the person at the desk would.</p><table class="clean">
+          <thead><tr><th>Fields</th><th>Who uses them</th><th>Keep?</th></tr></thead>
+          <tbody>
+            <tr><td>sailing, status, date, departs, from, to</td><td>The desk, for almost every question</td><td>Yes</td></tr>
+            <tr><td>ship, lift</td><td>The desk, when somebody cannot use stairs</td><td>Yes</td></tr>
+            <tr><td>max_height_cm, free_car_places, free_seats</td><td>The desk, to find a place</td><td>Yes</td></tr>
+            <tr><td>crew_code, fuel_plan, berth, tide_table_ref</td><td>The people who sail the ship</td><td>No</td></tr>
+            <tr><td>last_updated_by, record_uuid</td><td>The people who run the system</td><td>No</td></tr>
+          </tbody>
+        </table><p>The six are not bad data. They are in the wrong place. Each one is also sent 22 times, once for each sailing, with its name.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>What "high signal" means<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Anthropic's advice for people who build tools, from September 2025, is that they should "return only high signal information back to agents". An agent is an assistant that can use tools by itself. High signal means that the text helps with the answer.</p><p>Nobody can see that in the field itself. The berth is noise at the ticket desk and the most important value for the deck crew. So the list of fields belongs to one job, and you get it from the questions of that job.</p><p>For connecting a tool in the first place, see <a href="https://phoebefu6.github.io/learn-mcp-with-phoebe/">MCP</a>. For how an assistant decides to use one, see <a href="https://phoebefu6.github.io/learn-ai-agents-with-phoebe/">AI Agents</a>.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Write the field names only once<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>In the reply, every sailing repeats all the names: "free_car_places" is there 22 times. We measured another form, with the 11 names once at the top and then only values, like a table. It needs about 565 tokens instead of 1,193, and no value is gone.</p><p>It may also be harder to read. A model has to count to know which value is the height. We have not tested that, so it is not in our design. If you try it, use the questions of session 6 to compare.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The tool that was made for another screen.</strong> At constructed Skerrow Ferries, the sailing list was first built for the harbour office. The office needs the berth and the fuel plan. Later somebody connected the same list to the desk assistant, and it worked on the first day. Nobody asked what was in it. The person who runs the assistant saw the crew codes weeks later, when they printed one whole request.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the test</span>
+      <h2>A cut that goes too far is silent</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">If eleven fields are good, are three better? Three fields need only 347 tokens. But the height limit is gone, and nothing tells you. The program runs, the reply looks tidy, and four of our five questions have lost a fact.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two scenes. On the left, a camper of 305 cm stands before a ship gate marked 315 cm, and the desk can say that it fits. On the right, the same camper stands before the same gate, but the height limit is not in the reply. The desk cannot know, and no error appears.">
+        <defs>
+          <filter id="a4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4bB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a4bH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a4bL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a4bN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a4bR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .a4bS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a4bSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(50 138)"><path d="M2 66 L2 10 Q2 2 10 2 L98 2 Q104 2 104 10 L104 28 L114 30 L122 48 L122 66 Z" fill="#CFDCF6"/><path d="M14 16 L38 16 L38 32 L14 32 Z M50 16 L74 16 L74 32 L50 32 Z M104 34 L112 35 L117 47 L104 47" fill="#FFFFFF"/><circle cx="28" cy="67" r="10" fill="#FFFFFF"/><circle cx="96" cy="67" r="10" fill="#FFFFFF"/></g>
+          <path d="M180 180 L216 180" marker-end="url(#a4bAr)"/>
+          <path d="M230 216 L230 104 Q230 92 242 92 L328 92 Q340 92 340 104 L340 216 Z" fill="#8AD4F7"/><path d="M246 216 L246 116 L324 116 L324 216" fill="#FFFFFF"/>
+          <path d="M40 217 L350 217" fill="none"/>
+          <path d="M440 24 L440 284" fill="none" stroke-dasharray="6 5"/>
+          <g transform="translate(490 138)"><path d="M2 66 L2 10 Q2 2 10 2 L98 2 Q104 2 104 10 L104 28 L114 30 L122 48 L122 66 Z" fill="#CFDCF6"/><path d="M14 16 L38 16 L38 32 L14 32 Z M50 16 L74 16 L74 32 L50 32 Z M104 34 L112 35 L117 47 L104 47" fill="#FFFFFF"/><circle cx="28" cy="67" r="10" fill="#FFFFFF"/><circle cx="96" cy="67" r="10" fill="#FFFFFF"/></g>
+          <path d="M620 180 L656 180" marker-end="url(#a4bAr)" stroke-dasharray="6 5"/>
+          <path d="M670 216 L670 104 Q670 92 682 92 L768 92 Q780 92 780 104 L780 216 Z" fill="#FFFFFF"/><path d="M686 216 L686 116 L764 116 L764 216" fill="#FFFFFF"/>
+          <path d="M480 217 L790 217" fill="none"/>
+          <path d="M30 292 L850 292" fill="none"/>
+        </g>
+        <text class="a4bH" x="30" y="28">11 FIELDS: 1,193 TOKENS</text>
+        <text class="a4bL" x="112" y="122" text-anchor="middle">305 cm high</text>
+        <text class="a4bB" x="285" y="82" text-anchor="middle">max_height_cm: 315</text>
+        <text class="a4bL" x="30" y="246">"SK121 takes it, up to 315 cm."</text>
+        <text class="a4bS" x="30" y="266">The fact is in view.</text>
+        <text class="a4bH" x="470" y="28">3 FIELDS: 347 TOKENS</text>
+        <text class="a4bL" x="552" y="122" text-anchor="middle">305 cm high</text>
+        <text class="a4bR" x="725" y="82" text-anchor="middle">no height in the reply</text>
+        <text class="a4bL" x="470" y="246">"SK121 is running and leaves at 08:40."</text>
+        <text class="a4bR" x="470" y="266">True, and no help. No error appears.</text>
+        <text class="a4bN" x="30" y="316">The three fields are sailing, status and departs. They are easy to name first.</text>
+        <text class="a4bN" x="30" y="336">The answers in quotes are examples. We test which facts are in view, not what a model writes.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - with three fields the gate has no number, and nobody is warned</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Write the questions first<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>It is natural to begin with the fields and ask, "Do we need this one?" Then every field looks a little useful, or a little useless. Begin with the questions, and the fields follow.</p><table class="clean">
+          <thead><tr><th>Staff ask</th><th>You think of</th><th>You may forget</th></tr></thead>
+          <tbody>
+            <tr><td>Is it running?</td><td>status</td><td>sailing, to know which one</td></tr>
+            <tr><td>When does it leave, and where does it go?</td><td>departs, to</td><td>date and from. The list has two days and two harbours</td></tr>
+            <tr><td>Does a high camper fit?</td><td>max_height_cm</td><td>free_car_places. High enough, but full</td></tr>
+            <tr><td>Is there a lift?</td><td>lift</td><td>ship, because the answer names it</td></tr>
+            <tr><td>Is there a seat?</td><td>free_seats</td><td>Nothing more</td></tr>
+          </tbody>
+        </table><p>Take the questions from real messages. A list from memory contains what you expect, and leaves out the camper.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>The function and its test<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>In <code>trim.py</code> of the starter, the first function keeps only the fields that you name. The second one returns every question that has lost a field.</p><pre><code>def trim(rows, keep):
+    return [{k: v for k, v in row.items() if k in keep} for row in rows]
+
+
+def lost(keep):
+    return [q for q, fields in MUST_ANSWER.items() if not set(fields) &lt;= set(keep)]</code></pre><p>With three fields, it prints this:</p><pre><code>Before: 2,163 tokens, 17 fields. After: 347 tokens, 3 fields.
+  cannot answer: When does it leave, and where does it go?
+  cannot answer: Does a high camper fit?
+  cannot answer: Is there a lift?
+  cannot answer: Is there a seat?
+4 of 5 questions lost their facts.</code></pre><p>The test knows only the questions that you gave it. If nobody wrote down the camper, the test would pass.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Cut in your program, and keep the original<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>You could ask the model to ignore the fields that it does not need. But then they have already been sent and paid for. You could ask a model to shorten the reply first. That is one more request, and it may change a number. A few lines of code do the same cut every time.</p><p>Save the raw reply in a file or a table before you cut, and give the assistant its name or number. Anthropic describes such "lightweight identifiers": the assistant holds the address, and loads the rest when it needs it. Then a field that you cut by mistake can be fetched again.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>The morning with the short list.</strong> At constructed Skerrow Ferries, the first trimmed version kept three fields. Everybody liked it, because the requests were small. Then a person at the desk asked which sailing could take a camper of 305 cm. The height was no longer in the reply, so they called the harbour office and waited. The office read the number from the same list, from a field that had been cut the day before.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers old replies</span>
+      <h2>Seven lists, and six of them are old</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A trimmed reply is smaller, but it still stays in the chat. The desk checks the sailings again and again, and each list joins the ones before it. By turn 26 there are seven, and they do not agree.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A timeline of tool replies from turn 2 to turn 26. Six older sailing lists say that SK114 is running and go into a bin. The seventh, from turn 26, says cancelled and is kept. The booking reply of turn 14 is also cleared, but first its value, 742 cm, is written on a note that stays.">
+        <defs>
+          <filter id="a4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4cA { font: 700 11px Inter, sans-serif; fill: #172554; }
+          .a4cB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a4cH { font: 800 12px Inter, sans-serif; fill: #16213A; }
+          .a4cL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a4cS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a4cSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 68 L76 68 L92 84 L92 132 L40 132 Z" fill="#F1F6FE"/><path d="M76 68 L76 84 L92 84"/><path d="M52 98 L80 98" stroke="#4A5874" stroke-width="1.4"/><path d="M52 111 L66 111" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M122 68 L158 68 L174 84 L174 132 L122 132 Z" fill="#F1F6FE"/><path d="M158 68 L158 84 L174 84"/><path d="M134 98 L162 98" stroke="#4A5874" stroke-width="1.4"/><path d="M134 111 L148 111" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M204 68 L240 68 L256 84 L256 132 L204 132 Z" fill="#F1F6FE"/><path d="M240 68 L240 84 L256 84"/><path d="M216 98 L244 98" stroke="#4A5874" stroke-width="1.4"/><path d="M216 111 L230 111" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M286 68 L322 68 L338 84 L338 132 L286 132 Z" fill="#F1F6FE"/><path d="M322 68 L322 84 L338 84"/><path d="M298 98 L326 98" stroke="#4A5874" stroke-width="1.4"/><path d="M298 111 L312 111" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M368 68 L404 68 L420 84 L420 132 L368 132 Z" fill="#F1F6FE"/><path d="M404 68 L404 84 L420 84"/><path d="M380 98 L408 98" stroke="#4A5874" stroke-width="1.4"/><path d="M380 111 L394 111" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M450 68 L486 68 L502 84 L502 132 L450 132 Z" fill="#F1F6FE"/><path d="M486 68 L486 84 L502 84"/><path d="M462 98 L490 98" stroke="#4A5874" stroke-width="1.4"/><path d="M462 111 L476 111" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M690 60 L738 60 L754 76 L754 138 L690 138 Z" fill="#8AD4F7"/><path d="M738 60 L738 76 L754 76"/><path d="M702 90 L742 90" stroke="#4A5874" stroke-width="1.4"/><path d="M702 103 L728 103" stroke="#4A5874" stroke-width="1.4"/><path d="M702 116 L742 116" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M40 164 L40 176 L502 176 L502 164" fill="none"/>
+          <path d="M271 180 L271 208" marker-end="url(#a4cAr)"/>
+          <path d="M236 214 L246 266 L296 266 L306 214 M228 214 L314 214" fill="none"/>
+          <path d="M30 286 L850 286" fill="none"/>
+          <path d="M40 300 L76 300 L92 316 L92 364 L40 364 Z" fill="#F1F6FE"/><path d="M76 300 L76 316 L92 316"/><path d="M52 330 L80 330" stroke="#4A5874" stroke-width="1.4"/><path d="M52 343 L66 343" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M262 332 L330 332" marker-end="url(#a4cAr)"/>
+          <rect x="342" y="310" width="250" height="44" rx="10" fill="#EAF7FE"/>
+          <path d="M602 332 L660 332" marker-end="url(#a4cAr)"/>
+        </g>
+        <text class="a4cH" x="30" y="28">IS SK114 RUNNING? SEVEN LISTS ANSWER</text>
+        <text class="a4cS" x="66" y="58" text-anchor="middle">turn 2</text>
+        <text class="a4cL" x="66" y="150" text-anchor="middle">running</text>
+        <text class="a4cS" x="148" y="58" text-anchor="middle">turn 7</text>
+        <text class="a4cL" x="148" y="150" text-anchor="middle">running</text>
+        <text class="a4cS" x="230" y="58" text-anchor="middle">turn 9</text>
+        <text class="a4cL" x="230" y="150" text-anchor="middle">running</text>
+        <text class="a4cS" x="312" y="58" text-anchor="middle">turn 13</text>
+        <text class="a4cL" x="312" y="150" text-anchor="middle">running</text>
+        <text class="a4cS" x="394" y="58" text-anchor="middle">turn 16</text>
+        <text class="a4cL" x="394" y="150" text-anchor="middle">running</text>
+        <text class="a4cS" x="476" y="58" text-anchor="middle">turn 22</text>
+        <text class="a4cL" x="476" y="150" text-anchor="middle">running</text>
+        <text class="a4cA" x="722" y="50" text-anchor="middle">turn 26</text>
+        <text class="a4cB" x="722" y="158" text-anchor="middle">cancelled</text>
+        <text class="a4cS" x="722" y="176" text-anchor="middle">the only one that stays</text>
+        <text class="a4cA" x="330" y="238">taken out of the request</text>
+        <text class="a4cS" x="330" y="256">still saved in your own files</text>
+        <text class="a4cL" x="110" y="324">turn 14, booking 2240</text>
+        <text class="a4cS" x="110" y="342">a camper, 742 cm long</text>
+        <text class="a4cA" x="296" y="322" text-anchor="middle">first</text>
+        <text class="a4cB" x="354" y="335.5">note: the vehicle is 742 cm long</text>
+        <text class="a4cL" x="676" y="328">Then clear the reply.</text>
+        <text class="a4cS" x="676" y="346">The note is for session 5.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the newest list stays, and one value is saved before its reply goes</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Keep the newest of each kind<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>At turn 27 staff ask if SK114 is still running. With all replies in view, six lists say "running" and one says "cancelled". The model has to notice which one is the newest. If only the newest list is sent, there is nothing to choose.</p><p>The rule: when a new reply answers the same request as an older one, the older one goes. "The same" is important. A list of sailings replaces a list of sailings. It does not replace a booking.</p><p>Our starter is simpler than that. It keeps one reply, the newest, of any kind. That works on this day because the values that matter are in notes. In your own assistant, use one newest reply for each kind.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode live">Live</span>Take the value out before you clear<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>At turn 14 the assistant looked up booking 2240. The reply says that the camper is 742 cm long. Nobody needs it then. At turn 33 the deck crew ask for it, and that reply is long gone.</p><p>So there is one step before you clear: is there a value in here that somebody will need later? Write it into a note of one line. The exercise below already has these notes. Session 5 shows how to choose them, and what must not be written down.</p>
+      </div>
+    </details>
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Limits, pages and errors<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Some replies are too long even with few fields. Anthropic suggests "some combination of pagination, range selection, filtering, and/or truncation". Pagination means one page at a time. Filtering means that you ask only for sailings to Morrick, and not for all. Truncation means to stop at a limit, and then the reply should say that it was cut.</p><p>A real limit, from the same article: Claude Code, a programming assistant, restricts tool replies "to 25,000 tokens by default". Yours can be much lower.</p><p>An error should stay visible, in a short form. "find_sailings failed at 15:10, no list received" is enough. The forty technical lines below it are not. If the error is hidden, the assistant may use the old list as if nothing had happened.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A cleaning service, and its price.</strong> Anthropic calls tool result clearing "one of the safest lightest touch forms of compaction", which means making a long chat shorter. Claude's platform can do it for you. In December 2026 the feature is in beta, so it may still change. It clears old results "when conversation context grows beyond your configured threshold". The same page names the cost: clearing "invalidates cached prompt prefixes". The cache is the lower price for text that repeats exactly, from session 2. So clear a lot at once and not a little at every turn, and compare the cost of both.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Trim one tool reply</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">First predict six designs on the storm day. Then find the shortest list that still answers everything. Then do the same for a tool of your own. The code step has a way without code.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps: a person asks questions, the questions give a list of fields, scissors cut the reply, and a test stands at a door that opens only when no question is lost.">
+        <defs>
+          <filter id="a4dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="a4dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#16213A" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .a4dB { font: 800 12px Inter, sans-serif; fill: #0B4A6B; }
+          .a4dI { font: 400 11px Inter, sans-serif; fill: #16213A; }
+          .a4dL { font: 600 12px Inter, sans-serif; fill: #16213A; }
+          .a4dN { font: 400 12px Inter, sans-serif; fill: #4A5874; }
+          .a4dS { font: 400 11px Inter, sans-serif; fill: #4A5874; }
+        </style>
+        <g filter="url(#a4dSk)" fill="none" stroke="#16213A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M44 34 L102 34 Q112 34 112 44 L112 56 Q112 66 102 66 L72 66 L54 80 L56 66 L44 66 Q34 66 34 56 L34 44 Q34 34 44 34 Z" fill="#FFFFFF"/>
+          <path d="M68 84 L136 84 Q146 84 146 94 L146 106 Q146 116 136 116 L96 116 L78 130 L80 116 L68 116 Q58 116 58 106 L58 94 Q58 84 68 84 Z" fill="#FFFFFF"/>
+          <path d="M160 84 L212 84" marker-end="url(#a4dAr)"/>
+          <path d="M232 38 L292 38 L308 54 L308 132 L232 132 Z" fill="#CFDCF6"/><path d="M292 38 L292 54 L308 54"/><path d="M244 68 L296 68" stroke="#4A5874" stroke-width="1.4"/><path d="M244 81 L282 81" stroke="#4A5874" stroke-width="1.4"/><path d="M244 94 L296 94" stroke="#4A5874" stroke-width="1.4"/><path d="M244 107 L282 107" stroke="#4A5874" stroke-width="1.4"/>
+          <path d="M324 84 L376 84" marker-end="url(#a4dAr)"/>
+          <rect x="392" y="72" width="15" height="24" rx="6" fill="#CFDCF6"/>
+          <rect x="410" y="72" width="15" height="24" rx="6" fill="#CFDCF6"/>
+          <rect x="428" y="72" width="15" height="24" rx="6" fill="#CFDCF6"/>
+          <rect x="446" y="72" width="15" height="24" rx="6" fill="#CFDCF6"/>
+          <g transform="translate(462 34) scale(1.0)"><circle cx="8" cy="10" r="8" fill="#FFFFFF"/><circle cx="32" cy="10" r="8" fill="#FFFFFF"/><path d="M12 17 L27 92 M28 17 L13 92" stroke-width="3"/><circle cx="20" cy="54" r="2.5"/></g>
+          <rect x="504" y="72" width="15" height="24" rx="6" fill="#FFFFFF"/>
+          <rect x="522" y="72" width="15" height="24" rx="6" fill="#FFFFFF"/>
+          <rect x="540" y="72" width="15" height="24" rx="6" fill="#FFFFFF"/>
+          <path d="M572 84 L624 84" marker-end="url(#a4dAr)"/>
+          <g transform="translate(652 48) scale(1.0)"><rect x="8" y="6" width="38" height="68"/><path d="M8 6 L28 14 L28 82 L8 74 Z" fill="#8AD4F7"/><path d="M0 74 L54 74"/></g>
+          <g transform="translate(726 60) scale(1.0)"><circle cx="22" cy="14" r="12" fill="#EAF7FE"/><path d="M2 64 C2 40 12 32 22 32 C32 32 42 40 42 64 Z" fill="#EAF7FE"/></g>
+        </g>
+        <text class="a4dI" x="46" y="54.0">Lift?</text>
+        <text class="a4dI" x="70" y="104.0">Does it fit?</text>
+        <text class="a4dL" x="90" y="164" text-anchor="middle">Real questions</text>
+        <text class="a4dS" x="90" y="182" text-anchor="middle">from messages</text>
+        <text class="a4dL" x="270" y="164" text-anchor="middle">List of fields</text>
+        <text class="a4dS" x="270" y="182" text-anchor="middle">only what they need</text>
+        <text class="a4dL" x="478" y="164" text-anchor="middle">Cut in code</text>
+        <text class="a4dS" x="478" y="182" text-anchor="middle">the original is saved</text>
+        <text class="a4dB" x="708" y="164" text-anchor="middle">Test: no question is lost</text>
+        <text class="a4dS" x="708" y="182" text-anchor="middle">then it may go to the desk</text>
+        <text class="a4dN" x="30" y="226">6 minutes to predict, 5 for the shortest list, 8 for your own tool, 3 to test it.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - questions, fields, cut, and a door that opens only when nothing is lost</figcaption>
+    </figure>
+
+    <div id="ctx-bench" data-mode="tools"></div>
+    <noscript><p>The exercise needs JavaScript. The figures above show its main result.</p></noscript>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Predict six designs.</strong> Six minutes. Three choices for the fields, and two for earlier replies. Write down how many of the twelve questions will be ready in each of the six. Ready means that all needed facts are in the text that would be sent. Then click through them. Which surprised you? Click a question that is missing, and read which fact is gone.</p>
+        <div class="prompt-box good"><span class="label">★ The six results, after you have tried</span>Fields  Earlier replies  Ready      What went wrong
+17      all              2 of 12    25 requests too big
+17      newest only      12 of 12   nothing, 122,207 tokens
+11      all              7 of 12    9 too big, 1 old version
+11      newest only      12 of 12   nothing, 86,029 tokens
+3       all              10 of 12   height missing, 1 old version
+3       newest only      11 of 12   height missing, 54,640 tokens
+
+Old replies did more harm than extra fields. Clear first,
+then cut.</div>
+      </div>
+      <div class="step">
+        <p><strong>Find the shortest list.</strong> Five minutes. Open <code>trim.py</code>, change the list <code>KEEP</code>, and run <code>python trim.py</code>. Stop when every question can be answered with the fewest tokens. No code? Take the table of fields in part 1 and the five questions in part 2. Make a table with one row for each field, and write the question that needs it. A field without a question goes.</p>
+        <div class="prompt-box good"><span class="label">★ The answer, after you have tried</span>KEEP = ["sailing", "status", "from", "to", "date", "departs",
+        "ship", "lift", "max_height_cm", "free_car_places",
+        "free_seats"]
+
+Before: 2,163 tokens, 17 fields. After: 1,193 tokens, 11 fields.
+Every question can be answered.
+
+No shorter list passes. Take out any one of the 11, and a
+question is lost. To go lower, change the questions: if nobody
+asks about seats, 10 fields and 1,093 tokens are enough.</div>
+      </div>
+      <div class="step">
+        <p><strong>Now your own tool.</strong> Eight minutes. Copy one real reply of a tool that your assistant uses, and take out personal data. A row of an exported table works too. Write five questions from real messages. Next to each one, write the fields it needs. The list of fields is your <code>KEEP</code>, and the questions are your <code>MUST_ANSWER</code>.</p>
+        <div class="prompt-box good"><span class="label">★ Skerrow's list for its booking tool</span>Tool:       find_booking, 17 fields, 98 tokens
+
+Questions                          Fields
+Is there a place for them?         booking, status
+Which trip is it?                  from, to, date
+How many people?                   adults, children
+How long is the vehicle?           vehicle, vehicle_length_cm
+
+Keep:       9 fields, 44 tokens
+Goes:       price, channel, campaign code, device, session,
+            language, created, changed
+Into notes: the vehicle length
+Original:   saved under the booking number</div>
+      </div>
+      <div class="step">
+        <p><strong>Let somebody break it.</strong> Three minutes. Show a partner only the trimmed reply. They ask three questions that a real person might ask. Each question that you cannot answer is either a new line in the test or something you leave out on purpose. Write down which. At Skerrow, the partner asked, "What did they pay?" The price went back in.</p>
+      </div>
+    </div>
+
+    <div class="prompt-box bad"><span class="label">A cut without a test</span>Keep only the important fields.
+The reply is 84% smaller now, and it still runs.
+
+Important for which question?
+What can nobody answer since this morning?</div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li>Put your trimming function, or your table, in front of the tool that sends the most. Measure one reply before and after.</li>
+      <li>Read twenty real messages from last week. Add every question to the test that your five did not cover.</li>
+      <li>Count how many old replies of the same kind are in one long chat. Write the rule for when the older one goes.</li>
+      <li>Find one value in an old reply that somebody needed much later. Bring it to session 5, because it belongs in a note.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · You cut a tool reply from 17 fields to 4. The program runs, and the first three answers are good. What do you still need to know?</p>
+      <button class="qopt" type="button">A · Whether the reply can be cut to three fields</button>
+      <button class="qopt" type="button">B · Whether the model is faster with the short reply</button>
+      <button class="qopt" type="button">C · Which real questions need a field that is gone</button>
+      <button class="qopt" type="button">D · Whether the other system has noticed the change</button>
+      <p class="qwhy">A field that is gone gives no error. Three good answers show only that those three questions were safe. Compare the cut with a list of real questions, and you see what was lost before a person at the desk does.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">2 · Staff check the stock five times a day. The assistant sometimes gives a number from the morning. What do you change first?</p>
+      <button class="qopt" type="button">A · Cut each stock reply to fewer fields</button>
+      <button class="qopt" type="button">B · Keep only the newest stock reply in the request</button>
+      <button class="qopt" type="button">C · Tell the assistant to be careful with old numbers</button>
+      <button class="qopt" type="button">D · Ask for the stock only once, in the morning</button>
+      <p class="qwhy">The old numbers are still in the text. With one stock reply in view, there is nothing to mix up. Fewer fields make each reply smaller, but five different numbers would stay. A careful instruction may help, and it leaves the choice to the model.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · A tool fails, and sends 60 lines of technical detail. What should the assistant see?</p>
+      <button class="qopt" type="button">A · Nothing, because an error can only confuse it</button>
+      <button class="qopt" type="button">B · All 60 lines, because one may be important</button>
+      <button class="qopt" type="button">C · The last good reply, without any comment</button>
+      <button class="qopt" type="button">D · One line: which tool failed, when, and that no data came</button>
+      <p class="qwhy">The assistant must know that it has no new data. Otherwise it may answer from an old reply. One line is enough for that. The 60 lines belong in your own log, where the person who runs the assistant can read them.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">High signal, pages, filters and the 25,000 limit</span><span class="note">Anthropic, Writing effective tools for AI agents, 11 September 2025, read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Clearing tool results, and loading by address</span><span class="note">Anthropic, Effective context engineering for AI agents, 29 September 2025, read at source</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The clearing feature and its cost</span><span class="note">Claude documentation, Context editing (beta), read December 2026</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Six designs on the storm day</span><span class="note">Calculated in the page. The starter gives the same results. The day is constructed</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">The sizes of each list of fields</span><span class="note">Measured by us with the starter, December 2026. Tokens are estimated at four characters each</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Skerrow Ferries and its stories</span><span class="note">Constructed for teaching</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Questions first</b><span>The list of fields follows from what people ask.</span></div>
+      <div class="cheat-item"><b>A cut is silent</b><span>A lost field gives no error. Test for it.</span></div>
+      <div class="cheat-item"><b>Cut in code</b><span>The same result each time. Save the original.</span></div>
+      <div class="cheat-item"><b>Newest of each kind</b><span>A new list replaces the old list.</span></div>
+      <div class="cheat-item"><b>Value before clearing</b><span>Write it in a note, then clear the reply.</span></div>
+      <div class="cheat-item"><b>Errors in one line</b><span>Which tool, when, and no data received.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>One part of the request is left: the chat itself. Session 5 compares three ways to shorten it, and shows which facts survive. The note with the 742 cm is the first one of many.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-context-engineering-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="a3-fetch-less-but-the-right-part.html">← Prev: Fetch less, but the right part</a> &nbsp;·&nbsp; <a href="a5-long-chats-and-memory.html">Next: Long chats and memory →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/storm-data.js?v=1"></script>
+<script src="../assets/storm-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
