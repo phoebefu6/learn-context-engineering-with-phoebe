@@ -428,7 +428,7 @@ def check(code, P, page):
     bad = []
     for ch in "—–✗✘✕❌×":
         if ch in page: bad.append(f"banned character {ch!r} near {page[max(0, page.index(ch)-40):page.index(ch)+20]!r}")
-    for w in (r"lotter(y|ies)", r"\bthis course\b", r"\bthe course (teaches|covers)\b", r"\bbuilt with\b", r"\bbet(s|ting)?\b"):
+    for w in (r"\bthis course\b", r"\bthe course (teaches|covers)\b", r"\bbuilt with\b"):
         m = re.search(w, page, re.I)
         if m: bad.append(f"banned wording {m.group(0)!r}: {page[max(0, m.start()-50):m.end()+30]!r}")
     if len(P["parts"]) != 3: bad.append("needs exactly 3 parts")

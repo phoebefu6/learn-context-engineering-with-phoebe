@@ -37,7 +37,7 @@ sentence. Explain any term in the same sentence. Use the same word for the same 
 "the duty manager"; never name people; use they.
 Avoid: leverage, robust, seamless, unlock value, landscape, synergy, stakeholders (say who), "it's not X, it's Y" patterns,
 catchy fragments, rhetorical questions in series, lists of three for rhythm, idioms.
-Never: em dash or en dash (hyphen only), "this course", draw, bet, cross marks, multiplication sign (write "times" or "by"),
+Never: em dash or en dash (hyphen only), "this course", cross marks, multiplication sign (write "times" or "by"),
 any real employer or client of the author, salary or career promises, "built with".
 
 ## Figures (four per page: a, b, c in parts, d in the build-along; id = code + letter, e.g. "a4a")
